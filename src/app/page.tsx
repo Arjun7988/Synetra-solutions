@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal';
 import { Eyebrow, Icon } from '@/components/Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
-import { clients, stats, steps } from '@/data/site';
+import { stats, steps } from '@/data/site';
 
 const features = [
   { icon: ShieldCheck, title: 'Trusted Expertise', text: 'Experienced consultants across AI, cloud, data and infrastructure.' },
@@ -57,7 +57,7 @@ export default function Home() {
             <Eyebrow>About Synetra</Eyebrow>
             <h2 className="section-title">Your trusted partner for IT consulting and technology talent</h2>
             <p className="mt-5 text-lg leading-relaxed text-synetra-slate">
-              Synetra Solutions LLC helps organisations plan, build and run the technology their business depends on. We bring together experienced consultants and skilled IT professionals so strategy, delivery and people stay connected.
+              Synetra Solutions helps organisations plan, build and run the technology their business depends on. We bring together experienced consultants and skilled IT professionals so strategy, delivery and people stay connected.
             </p>
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
               {['AI & automation solutions', 'Cloud migration & DevOps', 'Data management & analytics', 'IT staffing & executive search'].map((t) => (
@@ -94,14 +94,12 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section className="relative overflow-hidden bg-synetra-navy py-16">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/page-banner.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
-        <div className="container-site relative grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
+      <section className="border-y border-synetra-line bg-gradient-to-r from-synetra-mist via-white to-synetra-mist py-16">
+        <div className="container-site grid max-w-4xl gap-8 text-center sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label}>
-              <p className="font-display text-4xl font-bold text-white sm:text-5xl"><Counter value={s.value} /></p>
-              <p className="mt-2 text-[15px] text-white/75">{s.label}</p>
+              <p className="font-display text-4xl font-bold text-synetra-navy sm:text-5xl"><Counter value={s.value} /></p>
+              <p className="mt-2 text-[15px] text-synetra-slate">{s.label}</p>
             </div>
           ))}
         </div>
@@ -175,20 +173,6 @@ export default function Home() {
                 <p className="mt-2 text-[15px] leading-relaxed text-synetra-slate">{s.text}</p>
               </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Clients */}
-      <section className="border-y border-synetra-line py-12">
-        <div className="container-site">
-          <p className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-synetra-slate">Trusted by leading organisations</p>
-          <div className="mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-            <div className="marquee-track flex w-max gap-6">
-              {[...clients, ...clients].map((c, i) => (
-                <span key={i} className="flex h-16 w-44 items-center justify-center rounded-lg border border-synetra-line font-display font-semibold text-synetra-slate/60">{c}</span>
-              ))}
-            </div>
           </div>
         </div>
       </section>

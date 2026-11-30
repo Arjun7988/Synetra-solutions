@@ -54,9 +54,9 @@ export default function AboutPage() {
 
       <section className="pb-24">
         <div className="container-site grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-[2rem] bg-synetra-navy p-10 text-white sm:p-12">
-            <Eyebrow light>Our mission</Eyebrow>
-            <p className="mt-5 font-display text-2xl font-semibold leading-snug sm:text-3xl">To help organisations turn technology into real progress by pairing smart solutions with the right people.</p>
+          <Reveal className="rounded-[2rem] border border-synetra-line bg-white p-10 shadow-sm sm:p-12">
+            <Eyebrow>Our mission</Eyebrow>
+            <p className="mt-5 font-display text-2xl font-semibold leading-snug text-synetra-navy sm:text-3xl">To help organisations turn technology into real progress by pairing smart solutions with the right people.</p>
           </Reveal>
           <Reveal delay={100} className="rounded-[2rem] border border-synetra-line bg-synetra-mist p-10 sm:p-12">
             <Eyebrow>Our vision</Eyebrow>

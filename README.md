@@ -1,4 +1,4 @@
-# Synetra Solutions LLC: Website (client preview)
+# Synetra Solutions: Website (client preview)
 
 A static Next.js 14 + Tailwind site. This preview has 7 pages:
 
@@ -30,7 +30,7 @@ All text lives in `src/data/`:
 
 | File | What's inside |
 |---|---|
-| `site.ts` | Phone, email, address, LinkedIn, stats and client names. **Lines marked `TODO: client` need real details.** |
+| `site.ts` | Email, address, LinkedIn, stats and process steps. **Lines marked `TODO: client` need real details.** |
 | `services.ts` | All 6 services |
 | `industries.ts` | All 3 industries |
 

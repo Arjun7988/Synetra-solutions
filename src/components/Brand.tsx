@@ -7,9 +7,9 @@ import {
 export function Logo({ variant = 'color', className = 'h-11' }: { variant?: 'color' | 'white'; className?: string }) {
   const src = variant === 'white' ? '/brand/synetra-logo-white.png' : '/brand/synetra-logo.png';
   return (
-    <Link href="/" aria-label="Synetra Solutions LLC — home" className="inline-flex shrink-0">
+    <Link href="/" aria-label="Synetra Solutions — home" className="inline-flex shrink-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="Synetra Solutions LLC" className={`${className} w-auto`} />
+      <img src={src} alt="Synetra Solutions" className={`${className} w-auto`} />
     </Link>
   );
 }

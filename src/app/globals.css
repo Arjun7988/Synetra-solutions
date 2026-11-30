@@ -36,13 +36,11 @@
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
 .kenburns { animation: kenburns 7s ease-out forwards; }
 
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 35s linear infinite; }
 
 @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .pixel-shimmer { animation: shimmer 3.2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .kenburns, .marquee-track, .pixel-shimmer { animation: none; }
+  .kenburns, .pixel-shimmer { animation: none; }
 }

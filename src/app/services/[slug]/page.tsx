@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import CTA from '@/components/CTA';
+import ServiceHighlight from '@/components/ServiceHighlight';
 import Reveal from '@/components/Reveal';
 import { Eyebrow, Icon } from '@/components/Brand';
 import { services, serviceHref, serviceImage } from '@/data/services';
@@ -18,16 +19,16 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return { title: s?.title, description: s?.summary };
 }
 
-const SECTIONS = [
-  ['overview', 'Overview'], ['offer', 'What we offer'], ['approach', 'Our approach'],
-  ['use-cases', 'Use cases'], ['outcomes', 'Outcomes'], ['industries', 'Industries'],
-];
-
 export default function ServiceDetail({ params }: { params: { slug: string } }) {
   const s = services.find((x) => x.slug === params.slug);
   if (!s || !s.detail) notFound();
   const d = s.detail;
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const sections: [string, string][] = [
+    ['overview', 'Overview'], ['offer', 'What we offer'],
+    ...(d.highlight ? [['highlight', d.highlight.label] as [string, string]] : []),
+    ['approach', 'Our approach'], ['use-cases', 'Use cases'], ['outcomes', 'Outcomes'], ['industries', 'Industries'],
+  ];
 
   return (
     <>
@@ -40,7 +41,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           <nav aria-label="On this page" className="sticky top-32">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-synetra-slate">On this page</p>
             <ul className="mt-4 space-y-1 border-l border-synetra-line">
-              {SECTIONS.map(([id, label]) => (
+              {sections.map(([id, label]) => (
                 <li key={id}><a href={`#${id}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-[15px] text-synetra-slate hover:border-synetra-blue hover:text-synetra-blue">{label}</a></li>
               ))}
             </ul>
@@ -51,7 +52,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           <section id="overview" className="scroll-mt-28">
             <Reveal>
               <Eyebrow>Overview</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">From pilot projects to production results.</h2>
+              <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{d.titles.overview}</h2>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={serviceImage(s)} alt={s.title} className="mt-8 aspect-[16/8] w-full rounded-xl object-cover shadow-md" />
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-synetra-slate">
@@ -61,7 +62,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           </section>
 
           <section id="offer" className="scroll-mt-28">
-            <Reveal><Eyebrow>What we offer</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Capabilities across the AI lifecycle.</h2></Reveal>
+            <Reveal><Eyebrow>What we offer</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{d.titles.offer}</h2></Reveal>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2">
               {d.offer.map((o, i) => (
                 <Reveal as="li" key={o.title} delay={(i % 2) * 70} className="card flex gap-5 p-6">
@@ -75,13 +76,15 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             </ol>
           </section>
 
+          {d.highlight && <ServiceHighlight h={d.highlight} />}
+
           <section id="approach" className="scroll-mt-28">
-            <Reveal><Eyebrow>Our approach</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Four steps, with value proven early.</h2></Reveal>
+            <Reveal><Eyebrow>Our approach</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">How we work, step by step.</h2></Reveal>
             <div className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-5">
-              <span aria-hidden className="absolute left-0 right-0 top-[22px] hidden h-1 rounded-full bg-gradient-to-r from-synetra-navy via-synetra-blue to-synetra-sky md:block" />
+              <span aria-hidden className="absolute left-0 right-0 top-[22px] hidden h-1 rounded-full bg-gradient-to-r from-synetra-blue via-synetra-blue to-synetra-sky md:block" />
               {d.approach.map((a, i) => (
                 <Reveal key={a.title} delay={i * 90} className="relative">
-                  <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-synetra-navy font-display font-bold text-white shadow-md">{i + 1}</span>
+                  <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-synetra-blue font-display font-bold text-white shadow-md">{i + 1}</span>
                   <h3 className="mt-5 text-lg font-semibold">{a.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-synetra-slate">{a.text}</p>
                 </Reveal>
@@ -90,7 +93,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           </section>
 
           <section id="use-cases" className="scroll-mt-28">
-            <Reveal><Eyebrow>Use cases</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Where AI pays off first.</h2></Reveal>
+            <Reveal><Eyebrow>Use cases</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{d.titles.useCases}</h2></Reveal>
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {d.useCases.map((u, i) => (
                 <Reveal key={u.title} delay={(i % 2) * 70} className="card group p-7">
@@ -103,14 +106,14 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           </section>
 
           <section id="outcomes" className="scroll-mt-28">
-            <Reveal className="overflow-hidden rounded-[2rem] bg-synetra-navy p-8 text-white sm:p-12">
-              <Eyebrow light>Outcomes</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold !text-white sm:text-4xl">What our clients get out of it.</h2>
+            <Reveal className="overflow-hidden rounded-[2rem] border border-synetra-line bg-gradient-to-br from-synetra-mist to-white p-8 sm:p-12">
+              <Eyebrow>Outcomes</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold text-synetra-navy sm:text-4xl">What our clients get out of it.</h2>
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {d.outcomes.map((o) => (
-                  <div key={o.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                    <p className="font-display text-3xl font-bold text-synetra-sky">{o.value}</p>
-                    <p className="mt-2 text-[15px] text-white/80">{o.label}</p>
+                  <div key={o.label} className="rounded-2xl border border-synetra-line bg-white p-6 shadow-sm">
+                    <p className="font-display text-3xl font-bold text-synetra-blue">{o.value}</p>
+                    <p className="mt-2 text-[15px] text-synetra-slate">{o.label}</p>
                   </div>
                 ))}
               </div>

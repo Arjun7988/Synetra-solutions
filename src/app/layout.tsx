@@ -4,7 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: { default: 'Synetra Solutions LLC | IT Consulting, Cloud, AI & Talent', template: '%s | Synetra Solutions LLC' },
+  title: { default: 'Synetra Solutions | IT Consulting, Cloud, AI & Talent', template: '%s | Synetra Solutions' },
   description: 'Synetra Solutions is an IT consulting partner for AI, cloud, data, IT project delivery and technology talent.',
   icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
 };

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown, Linkedin, Mail, Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Linkedin, Mail, Menu, X } from 'lucide-react';
 import { Logo } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
@@ -63,22 +63,21 @@ export default function Header() {
   return (
     <>
       {/* Top info bar */}
-      <div className="hidden bg-synetra-navy text-[13px] text-white/85 md:block">
+      <div className="hidden border-b border-synetra-line bg-synetra-mist text-[13px] text-synetra-navy md:block">
         <div className="container-site flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4 text-synetra-sky" />{site.email}</a>
-            <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} className="flex items-center gap-2 hover:text-white"><Phone className="h-4 w-4 text-synetra-sky" />{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-synetra-blue"><Mail className="h-4 w-4 text-synetra-blue" />{site.email}</a>
           </div>
           <div className="flex items-center gap-4">
             <span>Monday – Friday, 9:00 am – 6:00 pm</span>
-            <a href={site.linkedin} aria-label="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 hover:bg-synetra-sky"><Linkedin className="h-3.5 w-3.5" /></a>
+            <a href={site.linkedin} aria-label="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-3.5 w-3.5" /></a>
           </div>
         </div>
       </div>
 
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-[0_6px_20px_-10px_rgba(4,34,87,.25)]' : 'border-b border-synetra-line'}`}>
-        <div className={`container-site flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-[70px]' : 'h-[84px]'}`}>
-          <Logo className={`transition-all duration-300 ${scrolled ? 'h-10' : 'h-12'}`} />
+        <div className={`container-site flex items-center justify-between transition-all duration-300 h-[80px] ${scrolled ? 'md:h-[84px]' : 'md:h-[100px]'}`}>
+          <Logo className={`transition-all duration-300 h-[56px] ${scrolled ? 'md:h-[60px]' : 'md:h-[72px]'}`} />
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
             <Link href="/" className={link('/')}>Home</Link>
@@ -100,8 +99,8 @@ export default function Header() {
       {/* Mobile drawer */}
       <div className={`fixed inset-0 z-[60] bg-synetra-navy/50 transition-opacity lg:hidden ${mobile ? 'opacity-100' : 'pointer-events-none opacity-0'}`} onClick={() => setMobile(false)} />
       <aside className={`fixed right-0 top-0 z-[61] flex h-full w-[86%] max-w-[360px] flex-col bg-white shadow-2xl transition-transform duration-300 lg:hidden ${mobile ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="flex h-[76px] items-center justify-between border-b border-synetra-line px-5">
-          <Logo className="h-10" />
+        <div className="flex h-[80px] items-center justify-between border-b border-synetra-line px-5">
+          <Logo className="h-[56px]" />
           <button aria-label="Close menu" onClick={() => setMobile(false)} className="rounded-md p-2 text-synetra-navy"><X className="h-6 w-6" /></button>
         </div>
         <nav className="flex-1 overflow-y-auto px-5 py-4" aria-label="Mobile">

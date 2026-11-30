@@ -34,12 +34,12 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
         <div className="container-site grid items-center gap-14 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>
             <Eyebrow>Overview</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Speed and control, at the same time.</h2>
+            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{d.titles.overview}</h2>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-synetra-slate">{d.intro.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}</div>
           </Reveal>
           <Reveal delay={120} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/${ind.slug === 'financial-services' ? 'finance-detail' : 'industry-' + (industries.indexOf(ind) + 1)}.jpg`} alt={ind.title} className="aspect-[4/3] w-full rounded-xl object-cover shadow-lg" />
+            <img src={ind.image} alt={ind.title} className="aspect-[4/3] w-full rounded-xl object-cover shadow-lg" />
             <span className="absolute -bottom-5 -left-3 flex h-16 w-16 items-center justify-center rounded-xl bg-synetra-blue text-white shadow-xl"><Icon name={ind.icon} className="h-8 w-8" /></span>
           </Reveal>
         </div>
@@ -47,7 +47,7 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
 
       <section className="bg-synetra-mist py-20 sm:py-24">
         <div className="container-site">
-          <Reveal className="max-w-2xl"><Eyebrow>Challenges</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">What we hear from financial leaders.</h2></Reveal>
+          <Reveal className="max-w-2xl"><Eyebrow>Challenges</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{d.titles.challenges}</h2></Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {d.challenges.map((c, i) => (
               <Reveal key={c.title} delay={i * 80} className="card overflow-hidden p-7 before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-synetra-sky">
@@ -104,7 +104,7 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
           </div>
         </div>
       </section>
-      <CTA title="Modernise without adding risk." />
+      <CTA title={d.titles.cta} />
     </>
   );
 }

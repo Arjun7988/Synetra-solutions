@@ -1,9 +1,8 @@
 export const site = {
-  name: 'Synetra Solutions LLC',
+  name: 'Synetra Solutions',
   short: 'Synetra',
   tagline: 'IT consulting, cloud, AI and technology talent.',
-  phone: '+1 (000) 000-0000', // TODO: client
-  email: 'info@synetrasolutions.com', // TODO: client — confirm
+  email: 'info@synetras.com',
   address: 'United States', // TODO: client — full office address
   linkedin: '#', // TODO: client
 };
@@ -12,7 +11,6 @@ export const stats = [
   // TODO: client — replace with real numbers
   { value: '10+', label: 'Years of combined IT leadership' },
   { value: '250+', label: 'Technology professionals placed' },
-  { value: '60+', label: 'Projects delivered end to end' },
   { value: '3', label: 'Core industries served' },
 ];
 
@@ -29,4 +27,3 @@ export const steps = [
   { title: 'Support', text: 'After go-live we stay close: monitoring, optimising and scaling the team as your needs change.' },
 ];
 
-export const clients = ['Client 1', 'Client 2', 'Client 3', 'Client 4', 'Client 5', 'Client 6', 'Client 7', 'Client 8']; // TODO: client logos

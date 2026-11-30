@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Clock, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Linkedin, Mail, MapPin } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { Logo } from '@/components/Brand';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const row = 'flex gap-4';
-  const ico = 'mt-0.5 h-5 w-5 shrink-0 text-synetra-sky';
+  const ico = 'mt-0.5 h-5 w-5 shrink-0 text-synetra-blue';
   return (
     <>
       <PageHero
@@ -23,17 +23,16 @@ export default function ContactPage() {
       />
       <section className="pb-24 pt-20 sm:pt-28">
         <div className="container-site grid gap-8 lg:grid-cols-[1fr_1.5fr]">
-          <aside className="relative flex flex-col overflow-hidden rounded-[2rem] bg-synetra-navy p-10 text-white">
-            <span className="inline-flex self-start rounded-2xl bg-white px-4 py-3"><Logo className="h-10" /></span>
-            <p className="mt-8 font-display text-2xl font-semibold leading-snug">One conversation is enough to find out whether we can help.</p>
-            <ul className="mt-10 space-y-6 text-[15px] text-white/80">
-              <li className={row}><Mail className={ico} /><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
-              <li className={row}><Phone className={ico} /><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} className="hover:text-white">{site.phone}</a></li>
+          <aside className="relative flex flex-col overflow-hidden rounded-[2rem] border border-synetra-line bg-gradient-to-br from-synetra-mist to-white p-10">
+            <span className="inline-flex self-start rounded-2xl bg-white px-4 py-3 shadow-sm"><Logo className="h-[72px]" /></span>
+            <p className="mt-8 font-display text-2xl font-semibold leading-snug text-synetra-navy">One conversation is enough to find out whether we can help.</p>
+            <ul className="mt-10 space-y-6 text-[15px] text-synetra-slate">
+              <li className={row}><Mail className={ico} /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
               <li className={row}><MapPin className={ico} />{site.address}</li>
               <li className={row}><Clock className={ico} />Monday to Friday, 9:00 am – 6:00 pm (ET)</li>
-              <li className={row}><Linkedin className={ico} /><a href={site.linkedin} className="hover:text-white">Follow us on LinkedIn</a></li>
+              <li className={row}><Linkedin className={ico} /><a href={site.linkedin} className="hover:text-synetra-blue">Follow us on LinkedIn</a></li>
             </ul>
-            <span aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 grid grid-cols-3 gap-2.5 opacity-20">
+            <span aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 grid grid-cols-3 gap-2.5 opacity-10">
               {[1, 1, 0, 1, 1, 1, 0, 1, 0].map((v, i) => <span key={i} className={`h-8 w-8 rounded-[6px] ${v ? 'bg-synetra-sky' : ''}`} />)}
             </span>
           </aside>
