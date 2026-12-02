@@ -21,9 +21,9 @@ export const capabilities = [
 ];
 
 export const steps = [
-  { title: 'Discover', text: 'We start with your goals, constraints and current systems, and agree on what success looks like before any work begins.' },
-  { title: 'Design', text: 'Our consultants shape a practical plan: the right architecture, the right people and a delivery roadmap you can track.' },
-  { title: 'Deliver', text: 'We build, migrate, integrate or staff in focused iterations, with clear reporting at every milestone.' },
-  { title: 'Support', text: 'After go-live we stay close: monitoring, optimising and scaling the team as your needs change.' },
+  { title: 'Discover', text: 'We understand your needs and goals.' },
+  { title: 'Plan', text: 'We suggest the right solution and team.' },
+  { title: 'Deliver', text: 'We build and deliver, with regular updates.' },
+  { title: 'Support', text: 'We help you after go-live.' },
 ];
 

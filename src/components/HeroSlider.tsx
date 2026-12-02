@@ -6,24 +6,24 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 const SLIDES = [
   {
     image: '/images/banner-1.jpg',
-    tag: 'IT Consulting & AI Solutions',
-    title: 'Transform your business with smarter technology',
-    text: 'From AI strategy to cloud delivery, we help organisations modernise faster and with less risk.',
-    primary: { label: 'Explore Services', href: '/services/' },
+    tag: 'IT Consulting',
+    title: 'Simple, reliable IT solutions for your business',
+    text: 'We help companies use technology to work better and grow faster.',
+    primary: { label: 'Our Services', href: '/services/' },
   },
   {
     image: '/images/banner-2.jpg',
-    tag: 'IT Staffing & Executive Search',
-    title: 'The right technology talent, exactly when you need it',
-    text: 'Contract, contract-to-hire and permanent IT professionals, screened and ready to contribute.',
-    primary: { label: 'Staffing Solutions', href: '/services/#staffing-solutions' },
+    tag: 'IT Staffing',
+    title: 'The right IT people, when you need them',
+    text: 'Skilled professionals for contract and full-time roles.',
+    primary: { label: 'Staffing Solutions', href: '/services/staffing-solutions/' },
   },
   {
     image: '/images/banner-3.jpg',
-    tag: 'Cloud, Data & Infrastructure',
-    title: 'Secure, scalable systems built for growth',
-    text: 'Cloud migration, system integration and data management delivered by accountable teams.',
-    primary: { label: 'Project Solutions', href: '/services/#project-solutions' },
+    tag: 'Cloud & Data',
+    title: 'Secure cloud and data solutions',
+    text: 'We move, manage and protect your systems and data.',
+    primary: { label: 'Project Solutions', href: '/services/project-solutions/' },
   },
 ];
 

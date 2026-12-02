@@ -10,16 +10,16 @@ import { industries, industryHref } from '@/data/industries';
 import { stats, steps } from '@/data/site';
 
 const features = [
-  { icon: ShieldCheck, title: 'Trusted Expertise', text: 'Experienced consultants across AI, cloud, data and infrastructure.' },
-  { icon: Users, title: 'Skilled IT Talent', text: 'Pre-screened professionals for contract and permanent roles.' },
-  { icon: Clock, title: 'On-Time Delivery', text: 'Clear plans, regular reporting and accountable delivery teams.' },
+  { icon: ShieldCheck, title: 'Expert Team', text: 'Experienced IT consultants you can trust.' },
+  { icon: Users, title: 'Skilled Talent', text: 'Qualified IT professionals, ready to start.' },
+  { icon: Clock, title: 'On-Time Delivery', text: 'Clear plans and regular updates.' },
 ];
 
 const why = [
-  { icon: Award, title: 'Proven experience', text: 'Our consultants have planned, built and supported real enterprise systems.' },
-  { icon: Users, title: 'One partner', text: 'Technology delivery and IT staffing from the same team, so nothing gets lost.' },
-  { icon: ShieldCheck, title: 'Security first', text: 'Security, compliance and data governance are built into every engagement.' },
-  { icon: Headphones, title: 'Ongoing support', text: 'We stay with you after go-live to monitor, improve and scale.' },
+  { icon: Award, title: 'Experienced', text: 'Our team has years of real IT experience.' },
+  { icon: Users, title: 'One partner', text: 'Technology and staffing from one team.' },
+  { icon: ShieldCheck, title: 'Secure', text: 'Security is part of everything we do.' },
+  { icon: Headphones, title: 'Supportive', text: 'We stay with you after the project ends.' },
 ];
 
 export default function Home() {
@@ -54,13 +54,13 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <Eyebrow>About Synetra</Eyebrow>
-            <h2 className="section-title">Your trusted partner for IT consulting and technology talent</h2>
+            <Eyebrow>About Us</Eyebrow>
+            <h2 className="section-title">Your trusted IT partner</h2>
             <p className="mt-5 text-lg leading-relaxed text-synetra-slate">
-              Synetra Solutions helps organisations plan, build and run the technology their business depends on. We bring together experienced consultants and skilled IT professionals so strategy, delivery and people stay connected.
+              Synetra Solutions is an IT consulting company. We help businesses with AI, cloud, data and IT staffing, so they can focus on what they do best.
             </p>
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-              {['AI & automation solutions', 'Cloud migration & DevOps', 'Data management & analytics', 'IT staffing & executive search'].map((t) => (
+              {['AI solutions', 'Cloud services', 'Data management', 'IT staffing'].map((t) => (
                 <li key={t} className="flex items-center gap-3 font-medium text-synetra-navy"><CheckCircle2 className="h-5 w-5 shrink-0 text-synetra-sky" />{t}</li>
               ))}
             </ul>
@@ -74,8 +74,8 @@ export default function Home() {
         <div className="container-site">
           <Reveal className="mx-auto max-w-2xl text-center">
             <Eyebrow>Our Services</Eyebrow>
-            <h2 className="section-title">Technology solutions and talent for every stage of growth</h2>
-            <p className="mt-4 text-lg text-synetra-slate">Six service lines that work on their own or together as one programme.</p>
+            <h2 className="section-title">What we do</h2>
+            <p className="mt-4 text-lg text-synetra-slate">Simple, practical IT services for growing businesses.</p>
           </Reveal>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
@@ -110,8 +110,8 @@ export default function Home() {
         <div className="container-site">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal className="max-w-2xl">
-              <Eyebrow>Industries We Serve</Eyebrow>
-              <h2 className="section-title">Sector experience you can rely on</h2>
+              <Eyebrow>Industries</Eyebrow>
+              <h2 className="section-title">Industries we serve</h2>
             </Reveal>
             <Reveal delay={100}><Link href="/industries/" className="btn-outline">View All Industries</Link></Reveal>
           </div>
@@ -141,9 +141,9 @@ export default function Home() {
         <div className="container-site grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <Reveal>
             <Eyebrow>Why Choose Us</Eyebrow>
-            <h2 className="section-title">Why businesses choose Synetra Solutions</h2>
-            <p className="mt-5 text-lg leading-relaxed text-synetra-slate">We combine technical depth with a strong talent network, so you get practical solutions and the right people to deliver them.</p>
-            <Link href="/contact/" className="btn-primary mt-8">Talk to an Expert <ArrowRight className="h-4 w-4" /></Link>
+            <h2 className="section-title">Why work with Synetra</h2>
+            <p className="mt-5 text-lg leading-relaxed text-synetra-slate">We keep things simple: clear communication, skilled people and reliable results.</p>
+            <Link href="/contact/" className="btn-primary mt-8">Talk to Us <ArrowRight className="h-4 w-4" /></Link>
           </Reveal>
           <div className="grid gap-5 sm:grid-cols-2">
             {why.map((w, i) => (
@@ -162,7 +162,7 @@ export default function Home() {
         <div className="container-site">
           <Reveal className="mx-auto max-w-2xl text-center">
             <Eyebrow>How We Work</Eyebrow>
-            <h2 className="section-title">A simple, proven process</h2>
+            <h2 className="section-title">Our simple process</h2>
           </Reveal>
           <div className="relative mt-14 grid gap-8 md:grid-cols-4">
             <span aria-hidden className="absolute left-[12%] right-[12%] top-8 hidden border-t-2 border-dashed border-synetra-line md:block" />
@@ -177,7 +177,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CTA />
+      <CTA title="Let's work together" text="Tell us what you need. We'll get back to you within one business day." />
     </>
   );
 }
