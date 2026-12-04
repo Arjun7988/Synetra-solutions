@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { ChevronDown, Linkedin, Mail, MapPin, Menu, X } from 'lucide-react';
 import { Logo } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
@@ -67,6 +67,7 @@ export default function Header() {
         <div className="container-site flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-synetra-blue"><Mail className="h-4 w-4 text-synetra-blue" />{site.email}</a>
+            <span className="hidden items-center gap-2 lg:flex"><MapPin className="h-4 w-4 text-synetra-blue" />{site.locations.map((l) => l.replace(/, USA$/, '')).join(' · ')}</span>
           </div>
           <div className="flex items-center gap-4">
             <span>Monday – Friday, 9:00 am – 6:00 pm</span>

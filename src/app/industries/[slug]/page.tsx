@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import CTA from '@/components/CTA';
 import Reveal from '@/components/Reveal';
+import { ServiceSections } from '@/components/ServiceSections';
 import { Eyebrow, Icon, PixelMosaic } from '@/components/Brand';
 import { industries } from '@/data/industries';
 import { services, serviceHref } from '@/data/services';
@@ -30,6 +31,11 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
         <Link href="/contact/" className="btn-white">Talk to a consultant <ArrowRight className="h-4 w-4" /></Link>
       </PageHero>
 
+      {d.sections ? (
+        <div className="container-site space-y-24 pb-20 pt-20 sm:pt-28">
+          <ServiceSections sections={d.sections} image={ind.image} alt={ind.title} />
+        </div>
+      ) : (<>
       <section className="pb-20 pt-20 sm:pt-28">
         <div className="container-site grid items-center gap-14 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>
@@ -88,6 +94,8 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
         </div>
       </section>
 
+      </>)}
+
       <section className="pb-4">
         <div className="container-site">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-synetra-slate">Relevant services</p>
@@ -104,7 +112,7 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
           </div>
         </div>
       </section>
-      <CTA title={d.titles.cta} />
+      <CTA title={d.sections ? d.ctaTitle : d.titles.cta} />
     </>
   );
 }

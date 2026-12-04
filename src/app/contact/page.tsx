@@ -28,7 +28,9 @@ export default function ContactPage() {
             <p className="mt-8 font-display text-2xl font-semibold leading-snug text-synetra-navy">One conversation is enough to find out whether we can help.</p>
             <ul className="mt-10 space-y-6 text-[15px] text-synetra-slate">
               <li className={row}><Mail className={ico} /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
-              <li className={row}><MapPin className={ico} />{site.address}</li>
+              {site.locations.map((l, i) => (
+                <li key={l} className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">{['USA Office', 'India Office'][i]}:</span> {l}</span></li>
+              ))}
               <li className={row}><Clock className={ico} />Monday to Friday, 9:00 am – 6:00 pm (ET)</li>
               <li className={row}><Linkedin className={ico} /><a href={site.linkedin} className="hover:text-synetra-blue">Follow us on LinkedIn</a></li>
             </ul>

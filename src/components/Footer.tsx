@@ -35,7 +35,9 @@ export default function Footer() {
         <div>
           <p className={head}>Contact Us</p>
           <ul className="mt-5 space-y-4 text-[15px] text-synetra-slate">
-            <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" />{site.address}</li>
+            {site.locations.map((l) => (
+              <li key={l} className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" />{l}</li>
+            ))}
             <li className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
           </ul>
         </div>

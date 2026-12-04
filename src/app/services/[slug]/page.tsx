@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import CTA from '@/components/CTA';
 import ServiceHighlight from '@/components/ServiceHighlight';
+import { CaseStudyList, ServiceSections } from '@/components/ServiceSections';
 import Reveal from '@/components/Reveal';
 import { Eyebrow, Icon } from '@/components/Brand';
 import { services, serviceHref, serviceImage } from '@/data/services';
@@ -24,11 +25,13 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
   if (!s || !s.detail) notFound();
   const d = s.detail;
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
-  const sections: [string, string][] = [
-    ['overview', 'Overview'], ['offer', 'What we offer'],
-    ...(d.highlight ? [['highlight', d.highlight.label] as [string, string]] : []),
-    ['approach', 'Our approach'], ['use-cases', 'Use cases'], ['outcomes', 'Outcomes'], ['industries', 'Industries'],
-  ];
+  const sections: [string, string][] = d.sections
+    ? [...d.sections.filter((x) => !x.hideInNav).map((x) => [x.id, x.nav] as [string, string]), ...(d.caseStudies ? [[d.caseStudies.id, d.caseStudies.nav] as [string, string]] : []), ...(d.showIndustriesInNav ? [['industries', 'Industries'] as [string, string]] : [])]
+    : [
+        ['overview', 'Overview'], ['offer', 'What we offer'],
+        ...(d.highlight ? [['highlight', d.highlight.label] as [string, string]] : []),
+        ['approach', 'Our approach'], ['use-cases', 'Use cases'], ['outcomes', 'Outcomes'], ['industries', 'Industries'],
+      ];
 
   return (
     <>
@@ -49,6 +52,12 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
         </aside>
 
         <div className="min-w-0 space-y-24">
+          {d.sections ? (
+            <>
+              <ServiceSections sections={d.sections} image={serviceImage(s)} alt={s.title} />
+              {d.caseStudies && <CaseStudyList cs={d.caseStudies} />}
+            </>
+          ) : (<>
           <section id="overview" className="scroll-mt-28">
             <Reveal>
               <Eyebrow>Overview</Eyebrow>
@@ -119,6 +128,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
               </div>
             </Reveal>
           </section>
+          </>)}
 
           <section id="industries" className="scroll-mt-28">
             <Reveal><Eyebrow>Industries</Eyebrow><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Applied across the sectors we know best.</h2></Reveal>

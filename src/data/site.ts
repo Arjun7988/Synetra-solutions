@@ -3,7 +3,7 @@ export const site = {
   short: 'Synetra',
   tagline: 'IT consulting, cloud, AI and technology talent.',
   email: 'info@synetras.com',
-  address: 'United States', // TODO: client — full office address
+  locations: ['Tampa, FL, USA', 'Hyderabad, India'],
   linkedin: '#', // TODO: client
 };
 

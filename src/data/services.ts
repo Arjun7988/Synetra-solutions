@@ -18,7 +18,40 @@ export type Highlight = {
   items: { title: string; text?: string; points?: string[]; tag?: string }[];
 };
 
-export type ServiceDetail = {
+/** Free-form sections for a service page that doesn't follow the standard template. */
+export type ServiceSection = {
+  id: string;
+  nav: string;
+  title: string;
+  subtitle?: string;
+  layout: 'intro' | 'cards' | 'checklist' | 'grid2' | 'numbered' | 'timeline' | 'panelGrid' | 'rows' | 'statement' | 'roadmap' | 'featureCards' | 'bigNumbers' | 'flow' | 'solutionBlocks';
+  /** Lead paragraph shown under the heading (panelGrid). */
+  intro?: string;
+  /** Leave this section out of the "On this page" sidebar. */
+  hideInNav?: boolean;
+  items: { title?: string; text: string; icon?: string; points?: { label: string; text: string }[] }[];
+};
+
+export type CaseStudies = {
+  id: string;
+  nav: string;
+  title: string;
+  items: { icon: string; title: string; subtitle?: string; text: string; badge?: string }[];
+};
+
+/** A service page built from custom sections instead of the standard template. */
+export type CustomServiceDetail = {
+  tagline: string;
+  sections: ServiceSection[];
+  caseStudies?: CaseStudies;
+  /** Also list the Industries section in the "On this page" sidebar. */
+  showIndustriesInNav?: boolean;
+};
+
+export type ServiceDetail = StandardServiceDetail | CustomServiceDetail;
+
+export type StandardServiceDetail = {
+  sections?: never;
   tagline: string;
   titles: { overview: string; offer: string; useCases: string };
   overview: string[];
@@ -39,40 +72,79 @@ export const services: Service[] = [
     offerings: ['AI strategy & roadmaps', 'Custom models & fine-tuning', 'AI agents & automation', 'Knowledge assistants (RAG)'],
     hasDetail: true,
     detail: {
-      tagline: 'Practical AI that earns its place in your business: planned carefully, built properly and measured honestly.',
-      titles: { overview: 'From pilot projects to production results.', offer: 'Capabilities across the AI lifecycle.', useCases: 'Where AI pays off first.' },
-      overview: [
-        'Plenty of companies have tried AI. Far fewer have it running reliably inside the processes that matter. Synetra closes that gap. We help you pick the use cases worth funding, prepare the data behind them, and build solutions that fit your existing systems instead of sitting beside them.',
-        'You choose how we work with you. We can run the whole programme, work alongside your engineers, or add specialist AI talent to your team. Either way, we use cloud infrastructure so you can start without a heavy upfront investment.',
+      tagline: 'From AI Strategy to Real-World Results',
+      sections: [
+        {
+          id: 'expertise', nav: 'AI expertise', layout: 'cards',
+          title: 'End-to-End AI Expertise',
+          subtitle: 'Customized AI Solutions Tailored to Solve Unique Business Challenges',
+          items: [
+            { icon: 'piggy', title: 'Cost Reduction', text: 'Streamlining processes to lower operational costs.' },
+            { icon: 'workflow', title: 'Process Automation', text: 'Enabling efficient, large-scale AI deployments.' },
+            { icon: 'trending', title: 'Revenue Enhancement', text: 'Analyze customer data and behaviors for personalized marketing, better customer segmentation, and retention strategies.' },
+            { icon: 'rocket', title: 'Rapid AI Deployment', text: 'Reducing time to market for AI solutions.' },
+            { icon: 'plug', title: 'Seamless Integration', text: 'Ensuring smooth integration with existing workflows.' },
+          ],
+        },
+        {
+          id: 'data-infrastructure', nav: 'Data infrastructure', layout: 'checklist',
+          title: 'Optimizing Your Data Infrastructure for AI Success',
+          items: [
+            { text: 'Cloud computing enables necessary infrastructure without significant investments.' },
+            { text: 'Flexible engagement tailored to infrastructure readiness level.' },
+            { text: 'Collaboration with engineering teams or providing supplementary resources as needed.' },
+          ],
+        },
+        {
+          id: 'tailored', nav: 'Tailored solutions', layout: 'grid2',
+          title: 'Tailored AI Solutions Across Industries',
+          items: [
+            { icon: 'target', title: 'Custom AI Solutions', text: 'Designed to tackle industry-specific challenges, providing competitive advantage.' },
+            { icon: 'layers', title: 'Future-Proof Design', text: 'Ensuring AI infrastructure remains relevant as technology evolves.' },
+            { icon: 'cloud', title: 'Cloud Strategy', text: 'Planning adoption and migration with minimized risks and optimized costs.' },
+            { icon: 'gauge', title: 'Asset Management', text: 'From data governance to performance monitoring, ensuring operational efficiency.' },
+          ],
+        },
+        {
+          id: 'automation', nav: 'AI automation', layout: 'numbered',
+          title: 'Driving Efficiency with AI Automation',
+          items: [
+            { title: 'Chatbots & Assistants', text: 'AI-driven virtual assistants for customer engagement.' },
+            { title: 'Content Generation', text: 'Automated content creation for marketing and documentation.' },
+            { title: 'Conversational AI', text: 'Real-time voice cloning for 24/7 customer service.' },
+            { title: 'Retrieval Augmented Generation', text: 'Integrating document retrieval with generation models.' },
+            { title: 'Model Fine-Tuning', text: 'Customizing AI models for specific domain needs.' },
+            { title: 'AI Agents', text: 'Task-specific AI models for domain-centric applications.' },
+            { title: 'Workflow Automation', text: 'Automating complex business workflows.' },
+          ],
+        },
       ],
-      offer: [
-        { title: 'AI strategy & roadmap', text: 'Prioritise use cases by value and feasibility, and plan the path to production.' },
-        { title: 'Custom models & fine-tuning', text: 'Adapt leading models to your data, language and quality bar.' },
-        { title: 'Task-specific AI agents', text: 'Agents that complete defined jobs end to end, with guardrails and human review.' },
-        { title: 'Workflow automation', text: 'Remove repetitive steps across departments and connect the tools you already use.' },
-        { title: 'Knowledge assistants (RAG)', text: 'Secure assistants that answer from your own documents, policies and data.' },
-        { title: 'Conversational & voice AI', text: 'Chat and voice experiences that support customers around the clock.' },
-        { title: 'Predictive analytics', text: 'Forecasting, scoring and recommendations built on your historical data.' },
-        { title: 'Systems & cloud integration', text: 'Connect AI into your ERP, CRM and data platforms on AWS or Azure.' },
-      ],
-      approach: [
-        { title: 'Assess readiness', text: 'Goals, data, infrastructure and risk, reviewed in a short discovery.' },
-        { title: 'Design & prototype', text: 'A working prototype on real data to prove value early.' },
-        { title: 'Build & integrate', text: 'Production-grade engineering, security and integration.' },
-        { title: 'Monitor & improve', text: 'Tracking accuracy, cost and adoption, and refining over time.' },
-      ],
-      useCases: [
-        { icon: 'phone', title: 'Call intelligence', text: 'Transcribe, summarise and score support calls, and flag the ones that need a supervisor.' },
-        { icon: 'shield', title: 'Fraud & anomaly detection', text: 'Spot unusual transactions in real time and cut hours of manual review.' },
-        { icon: 'cart', title: 'Smart recommendations', text: 'Suggest the next best product based on what similar customers bought.' },
-        { icon: 'scan', title: 'Visual inspection', text: 'Detect defects from images or drone footage instead of costly site visits.' },
-      ],
-      outcomes: [
-        { value: 'Lower', label: 'operating costs through automation' },
-        { value: 'Faster', label: 'time to market for new capabilities' },
-        { value: 'Scalable', label: 'operations without matching headcount' },
-        { value: 'Better', label: 'customer experience and retention' },
-      ],
+      caseStudies: {
+        id: 'case-studies', nav: 'Case studies',
+        title: 'Case Studies of AI in Action',
+        items: [
+          {
+            icon: 'audio', title: 'Transcription Engine', subtitle: 'Enhancing Quality Through Audio Transcription & AI Feedback',
+            text: 'Built a comprehensive AI-powered transcription pipeline that converts customer service calls into text with high accuracy. Advanced AI layers summarize and score interactions, creating an automated 360° feedback loop that continuously improves representative performance. This solution proactively identifies calls needing extra attention, supporting long-term customer retention and enhancing service quality.',
+          },
+          {
+            icon: 'shield', title: 'Fraud Detection', badge: 'Hundreds of QA hours saved weekly',
+            text: 'Implemented a custom-built fraud detection solution that reduced QA workload by hundreds of hours per week while significantly boosting detection accuracy. This proprietary, client-specific language model (LLM) delivers real-time alerts and detailed daily reports. Key insights are provided via a live dashboard and high-priority email/text notifications, empowering the QA team with faster, data-driven responses.',
+          },
+          {
+            icon: 'bot', title: 'Chat Bot',
+            text: 'Designed a human-like AI bot for a leading online Psychic Conferences platform, which manages two-thirds of interactions through audio and one-third via chat. This intelligent bot engages customers with personalized, contextually relevant conversations, seamlessly emulating human interaction. This capability enables the client to scale operations and explore innovative business models centered around AI-driven customer experiences.',
+          },
+          {
+            icon: 'cart', title: 'Recommendation Engine', badge: '+14% purchases',
+            text: 'Developed a dynamic recommendation engine modeled after the "Netflix Style," allowing the client to showcase products in a way that resonates with each customer\'s preferences. This AI-driven approach, using historical purchase data to identify similar customer types, led to a 14% increase in purchases compared to a control group. The engine dynamically adjusts offerings on the website, maximizing relevance and enhancing customer satisfaction.',
+          },
+          {
+            icon: 'scan', title: 'Energy Infrastructure Defect Detection', badge: '93% better defect detection',
+            text: 'Replaced costly in-field inspections with drone-based AI, achieving a remarkable 93% improvement in defect detection accuracy. Leveraging warehoused drone imagery and sophisticated 3D modeling, this solution creates detailed models of asset conditions, enhancing predictive maintenance strategies and significantly reducing manual inspection costs.',
+          },
+        ],
+      },
     },
   },
 
@@ -85,49 +157,27 @@ export const services: Service[] = [
     offerings: ['Cloud migration · AWS & Azure', 'Infrastructure modernisation', 'System integration & DevOps', 'Cloud security & performance'],
     hasDetail: true,
     detail: {
-      tagline: 'Technology projects delivered on time and on budget, by one team that owns the outcome.',
-      titles: { overview: 'One accountable team, from plan to go-live.', offer: 'What we deliver.', useCases: 'Typical projects.' },
-      overview: [
-        'Many IT projects stall because ownership is split between too many vendors. With Synetra, one managed team takes responsibility for the result: planning, architecture, delivery, testing and handover.',
-        'We modernise infrastructure, move workloads to the cloud, connect systems that don’t talk to each other, and automate how software is built and released. You get regular progress reports and a single point of contact throughout.',
-      ],
-      offer: [
-        { title: 'Cloud migration', text: 'Move applications and data to AWS or Azure with a clear plan and minimal downtime.' },
-        { title: 'Infrastructure modernisation', text: 'Replace ageing servers and networks with secure, scalable platforms.' },
-        { title: 'System integration', text: 'Connect ERP, CRM and in-house systems so data flows without manual work.' },
-        { title: 'DevOps & CI/CD', text: 'Automated build, test and release pipelines for faster, safer updates.' },
-        { title: 'Cloud security', text: 'Identity, access, encryption and monitoring set up to industry standards.' },
-        { title: 'Performance optimisation', text: 'Tune systems and cloud spend so applications run faster and cost less.' },
-      ],
-      highlight: {
-        kind: 'stack',
-        label: 'Technology we work with',
-        title: 'Proven platforms, chosen to fit your needs.',
-        intro: 'We are vendor-neutral. We recommend the tools that suit your goals, skills and budget.',
-        items: [
-          { title: 'Cloud', points: ['Amazon Web Services', 'Microsoft Azure', 'Google Cloud', 'Hybrid & private cloud'] },
-          { title: 'DevOps', points: ['Docker & Kubernetes', 'Terraform', 'GitHub Actions', 'Azure DevOps & Jenkins'] },
-          { title: 'Integration', points: ['REST & GraphQL APIs', 'Event streaming', 'Integration platforms', 'Legacy connectors'] },
-          { title: 'Security & monitoring', points: ['Identity & access management', 'SIEM & logging', 'Backup & recovery', 'Cost & performance dashboards'] },
-        ],
-      },
-      approach: [
-        { title: 'Assess', text: 'Review your current systems, risks and goals.' },
-        { title: 'Plan', text: 'Agree scope, architecture, milestones and budget.' },
-        { title: 'Deliver', text: 'Build and migrate in stages, with testing at every step.' },
-        { title: 'Hand over', text: 'Documentation, training and ongoing support.' },
-      ],
-      useCases: [
-        { icon: 'server', title: 'Data centre to cloud', text: 'Move on-premise servers to AWS or Azure and cut hardware costs.' },
-        { icon: 'network', title: 'Connected systems', text: 'Link sales, finance and operations systems into one reliable flow.' },
-        { icon: 'gauge', title: 'Faster releases', text: 'Go from monthly releases to weekly with automated pipelines.' },
-        { icon: 'shield', title: 'Security upgrade', text: 'Close gaps found in audits and meet compliance requirements.' },
-      ],
-      outcomes: [
-        { value: 'One', label: 'accountable team and point of contact' },
-        { value: 'Lower', label: 'infrastructure and running costs' },
-        { value: 'Faster', label: 'and safer software releases' },
-        { value: 'Stronger', label: 'security and compliance posture' },
+      tagline: 'Serving IT Solutions for Project Solutions',
+      showIndustriesInNav: true,
+      sections: [
+        {
+          id: 'overview', nav: 'Overview', layout: 'intro',
+          title: 'Serving IT Solutions for Project Solutions',
+          items: [
+            { text: "At Synetra Solutions, we specialize in delivering comprehensive project solutions that drive success across various domains. Whether you're embarking on an SAP implementation or launching an AI-driven data management project, our expert team is here to provide end-to-end solutions that enhance efficiency, streamline processes, and deliver measurable results." },
+          ],
+        },
+        {
+          id: 'approach', nav: 'Our Approach', layout: 'timeline',
+          title: 'Our Project Solutions Approach',
+          items: [
+            { title: 'End-to-End Expertise', text: 'We provide complete project solutions from inception to completion. Our team manages every aspect of your project, ensuring seamless execution and integration with your existing systems.' },
+            { title: 'Tailored Solutions', text: "Understanding that each business is unique, we customize our solutions to align with your strategic objectives. Whether it's implementing SAP for enhanced enterprise resource planning or deploying AI technologies for smarter data management, our solutions are designed to meet your specific needs." },
+            { title: 'Efficiency and Streamlining', text: 'Our solutions focus on improving operational efficiency and simplifying complex processes. By leveraging advanced technologies and industry best practices, we help you achieve smoother workflows and faster project turnaround times.' },
+            { title: 'Scalable and Cost-Effective', text: 'We design our solutions to be scalable, so they can grow with your business. Our approach ensures that you receive high-value results without unnecessary costs, maximizing your investment and delivering a strong ROI.' },
+            { title: 'Expert Team', text: 'Our team consists of experienced professionals with deep expertise in various technologies and project management disciplines. We bring the knowledge and skills needed to execute projects successfully and drive your business forward.' },
+          ],
+        },
       ],
     },
   },
@@ -141,48 +191,54 @@ export const services: Service[] = [
     offerings: ['Technical recruitment', 'Contract & contract-to-hire', 'Direct hire', 'Skill assessment & screening'],
     hasDetail: true,
     detail: {
-      tagline: 'The right IT talent, screened and ready to contribute from day one.',
-      titles: { overview: 'Hiring made simpler for technology teams.', offer: 'How we support your hiring.', useCases: 'Roles we fill every day.' },
-      overview: [
-        'Finding skilled IT professionals takes time your projects don’t have. Synetra maintains a network of pre-screened engineers, analysts and specialists, so we can put qualified candidates in front of you quickly.',
-        'Every candidate is checked for technical skills, experience and fit before you meet them. Whether you need one specialist for three months or a full team for a long-term programme, we scale with you.',
-      ],
-      offer: [
-        { title: 'Technical recruitment', text: 'Targeted searches for developers, architects, analysts and IT specialists.' },
-        { title: 'Contract staffing', text: 'Skilled professionals for short or long-term projects, ready to start quickly.' },
-        { title: 'Contract-to-hire', text: 'Try the fit on real work before making a permanent offer.' },
-        { title: 'Direct hire', text: 'Permanent hires for roles that are core to your business.' },
-        { title: 'Skill assessment', text: 'Technical tests and structured interviews before you meet anyone.' },
-        { title: 'Team scaling', text: 'Add several people at once for a project launch or seasonal peak.' },
-      ],
-      highlight: {
-        kind: 'models',
-        label: 'Engagement models',
-        title: 'Choose the hiring model that fits.',
-        intro: 'Three flexible ways to bring in talent. You can switch as your needs change.',
-        items: [
-          { title: 'Contract', tag: 'Flexible', text: 'Skilled professionals for a fixed period or project.', points: ['Fast start', 'No long-term commitment', 'Scale up or down easily'] },
-          { title: 'Contract-to-hire', tag: 'Most popular', text: 'Start on contract, then convert to permanent.', points: ['Test the fit on real work', 'Lower hiring risk', 'Smooth transition to staff'] },
-          { title: 'Direct hire', tag: 'Long term', text: 'We find permanent employees for key roles.', points: ['Thorough screening', 'Culture and skills fit', 'Replacement guarantee period'] },
-        ],
-      },
-      approach: [
-        { title: 'Understand', text: 'Clarify the role, skills, team and timeline.' },
-        { title: 'Source', text: 'Search our network and the wider market.' },
-        { title: 'Screen', text: 'Technical tests, interviews and reference checks.' },
-        { title: 'Place & support', text: 'Onboarding help and regular check-ins.' },
-      ],
-      useCases: [
-        { icon: 'brain', title: 'AI & data', text: 'Data engineers, data scientists, ML engineers and BI analysts.' },
-        { icon: 'server', title: 'Cloud & infrastructure', text: 'Cloud architects, DevOps engineers and system administrators.' },
-        { icon: 'network', title: 'Software development', text: 'Full-stack, back-end, front-end and mobile developers.' },
-        { icon: 'target', title: 'Project & business', text: 'Project managers, business analysts, scrum masters and QA testers.' },
-      ],
-      outcomes: [
-        { value: 'Faster', label: 'time to hire for technical roles' },
-        { value: 'Vetted', label: 'candidates, tested before you meet them' },
-        { value: 'Flexible', label: 'models that change with your needs' },
-        { value: 'Lower', label: 'risk of a wrong hire' },
+      tagline: 'Serving IT Solutions for Staffing Solutions',
+      showIndustriesInNav: true,
+      sections: [
+        {
+          id: 'overview', nav: 'Overview', layout: 'intro',
+          title: 'Contingency IT Staffing: A Strategic Solution for Uncertain Times',
+          items: [
+            { text: "In today's fast-paced and ever-changing technology landscape, businesses face unprecedented challenges in maintaining a robust and agile IT workforce. Contingency IT staffing offers a flexible and effective solution to address these challenges, providing organizations with the ability to quickly adapt to shifting demands and unexpected needs." },
+          ],
+        },
+        {
+          id: 'approach', nav: 'Our Approach', layout: 'panelGrid',
+          title: 'How We Do Contingency IT Staffing',
+          intro: "Contingency IT staffing involves engaging temporary or contract IT professionals to supplement an organization's existing IT team on an as-needed basis. This approach allows businesses to rapidly respond to changing circumstances, such as:",
+          items: [
+            { icon: 'clipboard', text: 'Unexpected project requirements' },
+            { icon: 'userminus', text: 'Staffing gaps due to illness or departure' },
+            { icon: 'calendar', text: 'Increased workload or seasonal demands' },
+            { icon: 'target', text: 'Specialized skill requirements' },
+          ],
+        },
+        {
+          id: 'benefits', nav: 'Benefits', layout: 'cards',
+          title: 'Benefits of Contingency IT Staffing',
+          items: [
+            { icon: 'shuffle', title: 'Flexibility', text: 'Quickly scale up or down to meet changing demands' },
+            { icon: 'piggy', title: 'Cost-effectiveness', text: 'Avoid long-term commitments and associated costs' },
+            { icon: 'award', title: 'Access to specialized skills', text: 'Tap into a pool of experts with specific expertise' },
+            { icon: 'zap', title: 'Enhanced productivity', text: 'Augment existing teams with fresh perspectives and skills' },
+            { icon: 'shield', title: 'Risk mitigation', text: 'Reduce the impact of unexpected staffing disruptions' },
+          ],
+        },
+        {
+          id: 'use-cases', nav: 'Use Cases', layout: 'rows',
+          title: 'When to Use Contingency IT Staffing',
+          items: [
+            { title: 'Project-based initiatives', text: 'Supplement teams for specific projects or initiatives' },
+            { title: 'Peak periods', text: 'Address increased workload during seasonal or cyclical demands' },
+            { title: 'Staffing gaps', text: 'Fill unexpected vacancies or absences' },
+            { title: 'Technology migrations', text: 'Support transition to new technologies or systems' },
+            { title: 'Disaster recovery', text: 'Ensure business continuity during unexpected disruptions' },
+          ],
+        },
+        {
+          id: 'closing', nav: 'Closing', layout: 'statement', hideInNav: true,
+          title: 'Synetra Solutions enables organizations to navigate uncertainty with confidence, ensuring they have the right skills and expertise to drive success in an ever-changing technology landscape.',
+          items: [],
+        },
       ],
     },
   },
@@ -196,50 +252,32 @@ export const services: Service[] = [
     offerings: ['CIO, CTO & CDO searches', 'Senior engineering leadership', 'Leadership assessment', 'Succession planning'],
     hasDetail: true,
     detail: {
-      tagline: 'Find the leaders who will shape your technology future, discreetly and thoroughly.',
-      titles: { overview: 'Leadership hiring done with care.', offer: 'Our executive search services.', useCases: 'Leadership roles we search for.' },
-      overview: [
-        'A senior hire changes the direction of a business. Synetra runs focused, confidential searches for technology and business leaders, reaching people who are not actively looking but are right for the role.',
-        'We take time to understand your strategy, culture and team before we search. Each shortlisted candidate is assessed on leadership, track record and fit, so you choose with confidence.',
-      ],
-      offer: [
-        { title: 'C-suite search', text: 'CIO, CTO, CDO, CISO and other senior technology leaders.' },
-        { title: 'Senior leadership', text: 'Heads of engineering, data, security, product and delivery.' },
-        { title: 'Confidential searches', text: 'Discreet searches for sensitive or replacement roles.' },
-        { title: 'Leadership assessment', text: 'Structured evaluation of experience, style and potential.' },
-        { title: 'Market mapping', text: 'A clear picture of available talent and competitor teams.' },
-        { title: 'Succession planning', text: 'Identify and prepare future leaders before you need them.' },
-      ],
-      highlight: {
-        kind: 'roadmap',
-        label: 'The search roadmap',
-        title: 'A clear path from brief to appointment.',
-        intro: 'A typical search takes 8 to 12 weeks. You get an update at every stage.',
-        items: [
-          { tag: 'Week 1', title: 'Briefing', text: 'We learn your strategy, culture and what success looks like in the role.' },
-          { tag: 'Weeks 2–4', title: 'Research & outreach', text: 'Market mapping and confidential approaches to strong candidates.' },
-          { tag: 'Weeks 5–7', title: 'Assessment', text: 'In-depth interviews, leadership assessment and referencing.' },
-          { tag: 'Weeks 8–10', title: 'Shortlist & offer', text: 'A shortlist with detailed reports, plus support with the offer.' },
-          { tag: 'After hire', title: 'Onboarding', text: 'Check-ins during the first months to make sure the leader settles in well.' },
-        ],
-      },
-      approach: [
-        { title: 'Brief', text: 'Agree the role, profile and search plan.' },
-        { title: 'Search', text: 'Research and approach the right people.' },
-        { title: 'Assess', text: 'Interview, evaluate and check references.' },
-        { title: 'Appoint', text: 'Support the offer, the move and onboarding.' },
-      ],
-      useCases: [
-        { icon: 'crown', title: 'Technology executives', text: 'CIO, CTO, Chief Data Officer and CISO appointments.' },
-        { icon: 'network', title: 'Engineering leaders', text: 'VP and Head of Engineering, Architecture and Platform.' },
-        { icon: 'target', title: 'Transformation leaders', text: 'Leaders for digital, cloud and AI transformation programmes.' },
-        { icon: 'award', title: 'Board & advisory', text: 'Non-executive directors and technology advisors.' },
-      ],
-      outcomes: [
-        { value: 'Wider', label: 'reach to candidates not actively looking' },
-        { value: 'Discreet', label: 'and confidential process' },
-        { value: 'Assessed', label: 'shortlist with detailed reports' },
-        { value: 'Lasting', label: 'appointments that fit your culture' },
+      tagline: 'Serving IT Solutions for Executive Search',
+      showIndustriesInNav: true,
+      sections: [
+        {
+          id: 'overview', nav: 'Overview', layout: 'intro',
+          title: 'Finding the Right Leaders for Your Organization',
+          items: [
+            { text: 'We focus on identifying and attracting exceptional executive talent for leadership positions within organizations. Leveraging our deep industry knowledge and comprehensive search methodologies, we are dedicated to finding the perfect fit for your most critical roles.' },
+          ],
+        },
+        {
+          id: 'approach', nav: 'Our Approach', layout: 'roadmap',
+          title: 'Our Executive Search Approach',
+          items: [
+            { title: 'Industry Expertise', text: "Our team brings a wealth of experience and deep understanding of various industries. This expertise allows us to navigate the talent landscape effectively and pinpoint executives who are not only skilled but also well-suited to your organization's specific needs." },
+            { title: 'Comprehensive Search Methodologies', text: 'We employ a meticulous and multifaceted search process, utilizing both traditional and innovative methods to identify top-tier candidates. Our approach ensures that we reach the best talent available, whether they are actively seeking new opportunities or are passive candidates open to the right offer.' },
+            { title: 'Rigorous Selection Process', text: 'Our thorough vetting process goes beyond reviewing resumes. We conduct in-depth interviews, assess leadership qualities, and evaluate cultural fit to ensure that each candidate meets your high standards and aligns with your organizational values.' },
+            { title: 'Strategic Matching', text: "We focus on understanding your organization's unique culture, goals, and challenges. By aligning these with the skills and experiences of our candidates, we facilitate placements that foster long-term success for both the executive and your organization." },
+            { title: 'Long-Term Success', text: "Our commitment extends beyond the placement. We strive to build enduring relationships by ensuring that the executives we place contribute meaningfully to your organization's growth and success." },
+          ],
+        },
+        {
+          id: 'closing', nav: 'Closing', layout: 'statement', hideInNav: true,
+          title: 'At Synetra Solutions, we help you find the leaders who will guide your organization into the future, with a search process built on expertise, care and long-term partnership.',
+          items: [],
+        },
       ],
     },
   },
@@ -253,49 +291,34 @@ export const services: Service[] = [
     offerings: ['Data strategy & governance', 'Data quality & MDM', 'Pipelines & engineering', 'BI dashboards & AI-ready data'],
     hasDetail: true,
     detail: {
-      tagline: 'Turn scattered data into a reliable asset that drives better decisions.',
-      titles: { overview: 'Data you can trust, in one place.', offer: 'Our data management services.', useCases: 'What clients use it for.' },
-      overview: [
-        'Most organisations have plenty of data but struggle to trust it. It sits in different systems, in different formats, with no clear owner. Synetra helps you organise, clean and connect it, so reports agree and decisions are based on facts.',
-        'We set up the right governance, build reliable data pipelines and deliver dashboards people actually use. We also prepare your data for AI, so new projects start on solid ground.',
-      ],
-      offer: [
-        { title: 'Data strategy', text: 'A practical roadmap for how data supports your business goals.' },
-        { title: 'Data governance', text: 'Clear ownership, policies and standards for your data.' },
-        { title: 'Data quality & MDM', text: 'Clean, consistent master data for customers, products and suppliers.' },
-        { title: 'Data engineering', text: 'Reliable pipelines that bring data together from every source.' },
-        { title: 'BI & dashboards', text: 'Reports and dashboards that give leaders a clear view.' },
-        { title: 'AI-ready data', text: 'Prepare and structure data so AI models can use it safely.' },
-      ],
-      highlight: {
-        kind: 'journey',
-        label: 'Data maturity journey',
-        title: 'From scattered data to smart decisions.',
-        intro: 'We meet you where you are and move you forward one level at a time.',
-        items: [
-          { title: 'Scattered', text: 'Data lives in silos and spreadsheets. Reports often disagree.' },
-          { title: 'Organised', text: 'Key data is collected in one place with basic standards.' },
-          { title: 'Governed', text: 'Clear ownership, quality checks and trusted reporting.' },
-          { title: 'Intelligent', text: 'Data powers analytics, forecasting and AI across the business.' },
-        ],
-      },
-      approach: [
-        { title: 'Assess', text: 'Map your data sources, quality and gaps.' },
-        { title: 'Design', text: 'Define the architecture, governance and priorities.' },
-        { title: 'Build', text: 'Create pipelines, clean data and dashboards.' },
-        { title: 'Sustain', text: 'Monitor quality and improve over time.' },
-      ],
-      useCases: [
-        { icon: 'gauge', title: 'Single source of truth', text: 'One trusted set of numbers for finance, sales and operations.' },
-        { icon: 'users', title: 'Customer 360', text: 'A complete view of each customer across every channel.' },
-        { icon: 'shield', title: 'Compliance reporting', text: 'Accurate, auditable data for regulators and auditors.' },
-        { icon: 'brain', title: 'AI foundations', text: 'Clean, well-labelled data ready for machine learning.' },
-      ],
-      outcomes: [
-        { value: 'Trusted', label: 'numbers across every department' },
-        { value: 'Faster', label: 'reporting and decision-making' },
-        { value: 'Clear', label: 'ownership and data standards' },
-        { value: 'Ready', label: 'foundation for analytics and AI' },
+      tagline: 'Serving IT Solutions for Intelligence for Data Management',
+      showIndustriesInNav: true,
+      sections: [
+        {
+          id: 'overview', nav: 'Overview', layout: 'intro',
+          title: 'Smarter Data Management with AI',
+          items: [
+            { text: "In today's data-driven world, managing vast amounts of information efficiently is crucial for success. At Synetra Solutions, we leverage the power of Artificial Intelligence (AI) and Machine Learning (ML) to revolutionize your data management processes, automate routine tasks, and uncover valuable insights." },
+          ],
+        },
+        {
+          id: 'services', nav: 'Our Services', layout: 'featureCards',
+          title: 'Our AI-Driven Data Management Services',
+          items: [
+            { icon: 'database', title: 'Enhanced Data Management', text: 'Our AI solutions streamline data management by automating complex processes, improving data accuracy, and ensuring seamless integration across systems. From data cleansing and validation to intelligent data organization, we help you maintain a high-quality data environment that supports your business goals.' },
+            { icon: 'workflow', title: 'Automated Routine Tasks', text: 'Free up valuable time and resources by automating repetitive and time-consuming data management tasks. Our AI technologies efficiently handle data entry, data migration, and routine updates, reducing human error and allowing your team to focus on strategic initiatives.' },
+            { icon: 'trending', title: 'Advanced Data Insights', text: 'Unlock hidden patterns and trends within your data with our advanced AI and ML algorithms. We provide actionable insights that empower you to make data-driven decisions, optimize operations, and drive innovation. Our solutions turn raw data into a strategic asset, giving you a competitive edge.' },
+          ],
+        },
+        {
+          id: 'why-us', nav: 'Why Choose Us', layout: 'bigNumbers',
+          title: 'Why Choose Our AI Solutions?',
+          items: [
+            { title: 'Innovative Technology', text: 'We utilize the latest advancements in AI and ML to provide cutting-edge data management solutions.' },
+            { title: 'Tailored Solutions', text: 'Our services are customized to fit your unique data needs and business objectives, ensuring maximum impact.' },
+            { title: 'Expert Team', text: 'Our skilled professionals bring extensive experience in AI and data management to deliver effective and reliable solutions.' },
+          ],
+        },
       ],
     },
   },
@@ -309,51 +332,25 @@ export const services: Service[] = [
     offerings: ['Environmental monitoring data', 'ESG & sustainability reporting', 'Geospatial analytics', 'Regulatory compliance data'],
     hasDetail: true,
     detail: {
-      tagline: 'Use data and science to measure, report and improve your environmental impact.',
-      titles: { overview: 'Better environmental decisions, backed by data.', offer: 'Our environmental data services.', useCases: 'Where it makes a difference.' },
-      overview: [
-        'Environmental and sustainability reporting now matters to regulators, investors and customers alike. But the data behind it often comes from sensors, field teams, suppliers and spreadsheets that were never designed to work together.',
-        'Synetra brings that data into one managed platform, applies analytics and modelling, and turns it into clear reports and dashboards. You can track progress, meet compliance requirements and plan improvements with confidence.',
-      ],
-      offer: [
-        { title: 'Environmental monitoring', text: 'Collect and manage data from sensors, sites and field teams.' },
-        { title: 'ESG reporting', text: 'Accurate data and dashboards for sustainability and ESG reports.' },
-        { title: 'Carbon & emissions tracking', text: 'Measure emissions across operations and supply chains.' },
-        { title: 'Geospatial analytics', text: 'Maps and location insights from satellite and GIS data.' },
-        { title: 'Compliance data management', text: 'Organised, auditable records for environmental regulations.' },
-        { title: 'Predictive modelling', text: 'Forecast environmental risks and the effect of planned changes.' },
-      ],
-      highlight: {
-        kind: 'impact',
-        label: 'Impact areas',
-        title: 'What we help you measure and improve.',
-        intro: 'We focus on the areas that matter most to your regulators, investors and communities.',
-        items: [
-          { title: 'Air & emissions', text: 'Greenhouse gases, air quality and carbon footprint.' },
-          { title: 'Water', text: 'Water usage, quality and discharge monitoring.' },
-          { title: 'Energy', text: 'Consumption, efficiency and renewable energy tracking.' },
-          { title: 'Land & biodiversity', text: 'Land use, site impact and habitat monitoring.' },
-          { title: 'Waste', text: 'Waste volumes, recycling rates and circular economy goals.' },
-          { title: 'Compliance', text: 'Permits, inspections and regulatory reporting.' },
-        ],
-      },
-      approach: [
-        { title: 'Collect', text: 'Connect sensors, systems and field data.' },
-        { title: 'Organise', text: 'Clean, validate and store data in one platform.' },
-        { title: 'Analyse', text: 'Apply analytics, modelling and mapping.' },
-        { title: 'Report', text: 'Deliver dashboards and compliance-ready reports.' },
-      ],
-      useCases: [
-        { icon: 'leaf', title: 'ESG disclosure', text: 'Reliable figures for annual sustainability and ESG reports.' },
-        { icon: 'globe', title: 'Site monitoring', text: 'Live dashboards for air, water and noise across sites.' },
-        { icon: 'gauge', title: 'Emissions reduction', text: 'Find the biggest sources and track progress on targets.' },
-        { icon: 'shield', title: 'Regulatory audits', text: 'Organised evidence ready for inspections and audits.' },
-      ],
-      outcomes: [
-        { value: 'Accurate', label: 'environmental and ESG reporting' },
-        { value: 'Lower', label: 'compliance risk and audit effort' },
-        { value: 'Clear', label: 'view of impact across sites' },
-        { value: 'Measurable', label: 'progress on sustainability goals' },
+      tagline: 'Serving IT Solutions for Environmental Data Science Management',
+      showIndustriesInNav: true,
+      sections: [
+        {
+          id: 'overview', nav: 'Overview', layout: 'intro',
+          title: 'Data That Drives Environmental Sustainability',
+          items: [
+            { text: 'We understand the critical role of data in advancing environmental sustainability. Our expertise in Environmental Data Science Management equips organizations with the tools and insights needed to address pressing environmental challenges. From data collection and analysis to actionable insights, we provide comprehensive solutions that support your efforts to protect and preserve our planet.' },
+          ],
+        },
+        {
+          id: 'services', nav: 'Our Services', layout: 'flow',
+          title: 'Our Environmental Data Science Services',
+          items: [
+            { icon: 'satellite', title: 'Comprehensive Data Collection', text: 'Effective environmental management starts with accurate and comprehensive data. We offer advanced solutions for collecting environmental data from diverse sources, including sensors, satellite imagery, and field reports. Our methods ensure that you have a robust and reliable dataset to inform your environmental initiatives.' },
+            { icon: 'chart', title: 'In-Depth Data Analysis', text: 'Transform raw data into meaningful insights with our sophisticated analytical techniques. We use state-of-the-art tools to analyze environmental data, identify trends, and assess impacts. Our analysis helps you understand complex environmental patterns and make informed decisions that drive sustainable practices.' },
+            { icon: 'bulb', title: 'Actionable Insights', text: "Our goal is to turn data into actionable intelligence. We provide clear, actionable recommendations based on your environmental data analysis. Whether it's optimizing resource use, predicting environmental impacts, or enhancing conservation efforts, our insights support your strategic goals and promote positive environmental outcomes." },
+          ],
+        },
       ],
     },
   },

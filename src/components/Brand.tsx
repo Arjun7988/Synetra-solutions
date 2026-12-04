@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {
-  Brain, Crown, Users, Server, Database, Leaf, Landmark, ShoppingBag, HeartPulse, PhoneCall, ShieldCheck, ShoppingCart, ScanSearch, Target, Lightbulb, Network, Gauge, Award, Globe2, type LucideIcon,
+  Brain, Crown, Users, Server, Database, Leaf, Landmark, ShoppingBag, HeartPulse, PhoneCall, ShieldCheck, ShoppingCart, ScanSearch, Target, Lightbulb, Network, Gauge, Award, Globe2, PiggyBank, Workflow, TrendingUp, Rocket, Plug, Layers, Cloud, AudioLines, Bot, ClipboardList, UserMinus, CalendarClock, Shuffle, Zap, Satellite, BarChart3, Lock, Truck, SlidersHorizontal, type LucideIcon,
 } from 'lucide-react';
 
 /* ---------- Logo ---------- */
@@ -19,6 +19,8 @@ const ICONS: Record<string, LucideIcon> = {
   brain: Brain, crown: Crown, users: Users, server: Server, database: Database, leaf: Leaf,
   landmark: Landmark, shopping: ShoppingBag, heart: HeartPulse, phone: PhoneCall, shield: ShieldCheck, cart: ShoppingCart, scan: ScanSearch,
   target: Target, bulb: Lightbulb, network: Network, gauge: Gauge, award: Award, globe: Globe2,
+  piggy: PiggyBank, workflow: Workflow, trending: TrendingUp, rocket: Rocket, plug: Plug, layers: Layers, cloud: Cloud, audio: AudioLines, bot: Bot,
+  clipboard: ClipboardList, userminus: UserMinus, calendar: CalendarClock, shuffle: Shuffle, zap: Zap, satellite: Satellite, chart: BarChart3, lock: Lock, truck: Truck, sliders: SlidersHorizontal,
 };
 export function Icon({ name, className = 'h-6 w-6' }: { name: string; className?: string }) {
   const C = ICONS[name] ?? Brain;
