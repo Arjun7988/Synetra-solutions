@@ -23,17 +23,18 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
   const ind = industries.find((x) => x.slug === params.slug);
   if (!ind || !ind.detail) notFound();
   const d = ind.detail;
+  const overviewImage = ind.detailImage ?? ind.image;
   const svc = (slug: string) => services.find((s) => s.slug === slug)!;
 
   return (
     <>
-      <PageHero eyebrow="Industry" title={ind.title} text={d.tagline} crumbs={[{ label: 'Industries', href: '/industries/' }, { label: ind.title }]}>
+      <PageHero eyebrow="Industry" image={ind.banner} title={ind.title} text={d.tagline} crumbs={[{ label: 'Industries', href: '/industries/' }, { label: ind.title }]}>
         <Link href="/contact/" className="btn-white">Talk to a consultant <ArrowRight className="h-4 w-4" /></Link>
       </PageHero>
 
       {d.sections ? (
         <div className="container-site space-y-24 pb-20 pt-20 sm:pt-28">
-          <ServiceSections sections={d.sections} image={ind.image} alt={ind.title} />
+          <ServiceSections sections={d.sections} image={overviewImage} alt={ind.title} />
         </div>
       ) : (<>
       <section className="pb-20 pt-20 sm:pt-28">
@@ -45,7 +46,7 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
           </Reveal>
           <Reveal delay={120} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ind.image} alt={ind.title} className="aspect-[4/3] w-full rounded-xl object-cover shadow-lg" />
+            <img src={overviewImage} alt={ind.title} className="aspect-[4/3] w-full rounded-xl object-cover shadow-lg" />
             <span className="absolute -bottom-5 -left-3 flex h-16 w-16 items-center justify-center rounded-xl bg-synetra-blue text-white shadow-xl"><Icon name={ind.icon} className="h-8 w-8" /></span>
           </Reveal>
         </div>

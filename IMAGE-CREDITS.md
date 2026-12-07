@@ -10,10 +10,15 @@ All photos are free for commercial use. No attribution is required, but sources 
 | page-banner.jpg | https://www.pexels.com/photo/1181673/ | Pexels License |
 | about.jpg | https://www.pexels.com/photo/3182773/ | Pexels License |
 | about-team.jpg | https://www.pexels.com/photo/6476260/ | Pexels License |
-| industry-1.jpg | https://www.pexels.com/photo/5833757/ | Pexels License |
-| industry-2.jpg | https://unsplash.com/photos/ZmgJiztRHXE | Unsplash License |
+| industry-1.jpg | https://www.pexels.com/photo/45111/ | Pexels License |
+| industry-2.jpg | https://www.pexels.com/photo/264507/ | Pexels License |
 | industry-3.jpg | https://www.pexels.com/photo/4266943/ | Pexels License |
-| finance-detail.jpg | https://www.pexels.com/photo/7108465/ | Pexels License |
+| industry-4.jpg | https://www.pexels.com/photo/7734611/ | Pexels License |
+| industry-5.jpg | https://unsplash.com/photos/xjBjvEiVN8c | Unsplash License |
+| finance-detail.jpg | https://www.pexels.com/photo/45111/ | Pexels License |
+| banner-finance.jpg | https://www.pexels.com/photo/210607/ | Pexels License |
+| banner-retail.jpg | https://www.pexels.com/photo/264636/ | Pexels License |
+| retail-detail.jpg | https://www.pexels.com/photo/264507/ | Pexels License |
 | service-ai-solutions.jpg | https://pixabay.com/photos/artificial-intelligence-2167835/ | Pixabay Content License |
 | service-project-solutions.jpg | https://www.pexels.com/photo/5480781/ | Pexels License |
 | service-staffing-solutions.jpg | https://www.pexels.com/photo/1181396/ | Pexels License |

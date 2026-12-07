@@ -22,8 +22,12 @@ export type CustomIndustryDetail = {
 export type Industry = {
   slug: string;
   title: string;
-  icon: 'landmark' | 'shopping' | 'heart';
+  icon: 'landmark' | 'shopping' | 'heart' | 'shield' | 'network';
   image: string;
+  /** Optional hero banner for the detail page (defaults to the shared page banner). */
+  banner?: string;
+  /** Optional Overview-section image on the detail page (defaults to `image`). */
+  detailImage?: string;
   summary: string;
   overview: string;
   points: string[];
@@ -36,11 +40,13 @@ export const industries: Industry[] = [
     slug: 'financial-services',
     title: 'Financial Services',
     icon: 'landmark',
-    image: '/images/finance-detail.jpg',
+    image: '/images/industry-1.jpg',
+    banner: '/images/banner-finance.jpg',
+    detailImage: '/images/finance-detail.jpg',
     summary: 'Secure, compliant technology for banks, lenders, insurers and fintechs.',
     overview:
-      'Financial institutions are asked to move faster while carrying more regulation and more risk than almost any other sector. We help them modernise core systems, put AI to work on fraud and risk, and hire the specialists who are hardest to find.',
-    points: ['AI-driven fraud and anomaly detection', 'Legacy core modernisation and cloud migration', 'Compliance-ready data and reporting'],
+      'Secure, compliant IT for banks, lenders, insurers and fintechs: modern core systems, fraud detection and specialist talent.',
+    points: ['Fraud detection & compliance', 'Core banking modernisation'],
     hasDetail: true,
     detail: {
       tagline: 'Serving IT Solutions in the Banking and Financial Services Industry',
@@ -77,10 +83,12 @@ export const industries: Industry[] = [
     title: 'Consumer & Retail',
     icon: 'shopping',
     image: '/images/industry-2.jpg',
+    banner: '/images/banner-retail.jpg',
+    detailImage: '/images/retail-detail.jpg',
     summary: 'Data, AI and talent that help brands know their customers and move with demand.',
     overview:
-      'Retail margins are won on knowing customers and getting stock in the right place. We connect commerce, supply chain and customer data, add personalisation and forecasting, and flex your team for seasonal peaks.',
-    points: ['Personalisation and recommendation engines', 'Demand forecasting and unified omnichannel data', 'Scalable teams for seasonal peaks'],
+      'Technology that helps retail and CPG brands manage supply chains, understand customers and grow across every channel.',
+    points: ['Supply chain & demand forecasting', 'Personalised customer experience'],
     hasDetail: true,
     detail: {
       tagline: 'Serving IT Solutions in the Consumer & Retail Industry',
@@ -154,8 +162,8 @@ export const industries: Industry[] = [
     image: '/images/industry-3.jpg',
     summary: 'Privacy-first technology for providers, payers and research organisations.',
     overview:
-      'Health organisations hold some of the most sensitive data there is. We help them use it responsibly, with secure cloud platforms, governed clinical and operational data, analytics for research, and hard-to-find specialist talent.',
-    points: ['Secure, compliant cloud and data platforms', 'Clinical and operational analytics', 'Specialist health IT recruitment'],
+      'Secure, compliant IT for healthcare providers and research organisations, from EHR systems to advanced data analytics.',
+    points: ['HIPAA & GDPR-ready solutions', 'Clinical & research data analytics'],
     hasDetail: true,
     detail: {
       tagline: 'Serving IT Solutions in the Health Care & Life Science Industry',
@@ -186,6 +194,24 @@ export const industries: Industry[] = [
       ],
       services: ['project-solutions', 'data-intelligence', 'ai-solutions', 'staffing-solutions'],
     },
+  },
+  {
+    slug: 'insurance',
+    title: 'Insurance',
+    icon: 'shield',
+    image: '/images/industry-4.jpg',
+    summary: 'Modern IT for insurers: faster claims, smarter underwriting and secure customer data.',
+    overview: 'Modern IT for insurers: faster claims, smarter underwriting and secure, compliant policy and customer data.',
+    points: ['Claims & policy system modernisation', 'AI for risk & fraud detection'],
+  },
+  {
+    slug: 'telecommunications',
+    title: 'Telecommunications',
+    icon: 'network',
+    image: '/images/industry-5.jpg',
+    summary: 'IT that helps telecom providers run reliable networks and serve customers better.',
+    overview: 'IT solutions that help telecom providers run reliable networks, manage large data volumes and serve customers better.',
+    points: ['Network & OSS/BSS system support', 'Customer data & analytics'],
   },
 ];
 

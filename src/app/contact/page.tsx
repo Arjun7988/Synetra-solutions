@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Clock, Linkedin, Mail, MapPin } from 'lucide-react';
+import { Linkedin, Mail, MapPin } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { Logo } from '@/components/Brand';
@@ -31,7 +31,6 @@ export default function ContactPage() {
               {site.locations.map((l, i) => (
                 <li key={l} className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">{['USA Office', 'India Office'][i]}:</span> {l}</span></li>
               ))}
-              <li className={row}><Clock className={ico} />Monday to Friday, 9:00 am – 6:00 pm (ET)</li>
               <li className={row}><Linkedin className={ico} /><a href={site.linkedin} className="hover:text-synetra-blue">Follow us on LinkedIn</a></li>
             </ul>
             <span aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 grid grid-cols-3 gap-2.5 opacity-10">

@@ -40,7 +40,15 @@
 @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .pixel-shimmer { animation: shimmer 3.2s ease-in-out infinite; }
 
+/* Top info bar marquee (right → left, seamless: track holds two identical halves) */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .kenburns, .pixel-shimmer { animation: none; }
+  .marquee-track { animation: none; width: 100%; justify-content: center; }
+  .marquee-half + .marquee-half, .marquee-set + .marquee-set { display: none; }
+  .marquee-set { padding-right: 0; }
 }

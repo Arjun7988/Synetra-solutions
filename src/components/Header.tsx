@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown, Linkedin, Mail, MapPin, Menu, X } from 'lucide-react';
+import { ChevronDown, Linkedin, Mail, MapPin, Menu, ShieldCheck, X } from 'lucide-react';
 import { Logo } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
@@ -64,15 +64,25 @@ export default function Header() {
     <>
       {/* Top info bar */}
       <div className="hidden border-b border-synetra-line bg-synetra-mist text-[13px] text-synetra-navy md:block">
-        <div className="container-site flex h-10 items-center justify-between">
-          <div className="flex items-center gap-6">
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-synetra-blue"><Mail className="h-4 w-4 text-synetra-blue" />{site.email}</a>
-            <span className="hidden items-center gap-2 lg:flex"><MapPin className="h-4 w-4 text-synetra-blue" />{site.locations.map((l) => l.replace(/, USA$/, '')).join(' · ')}</span>
+        <div className="container-site flex h-10 items-center gap-6">
+          {/* Marquee: 2 identical halves, each holding the item set twice so a half is wider than the bar; the track slides -50% for a seamless loop. */}
+          <div className="marquee relative min-w-0 flex-1 overflow-hidden">
+            <div className="marquee-track flex w-max">
+              {[0, 1].map((half) => (
+                <div key={half} className="marquee-half flex shrink-0" aria-hidden={half === 1 || undefined}>
+                  {[0, 1].map((rep) => (
+                    <div key={rep} className="marquee-set flex shrink-0 items-center gap-16 pr-16" aria-hidden={rep === 1 || undefined}>
+                      <a href={`mailto:${site.email}`} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Mail className="h-4 w-4 text-synetra-blue" />{site.email}</a>
+                      <span className="flex items-center gap-2 whitespace-nowrap"><MapPin className="h-4 w-4 text-synetra-blue" />{site.locations.join(' · ')}</span>
+                      {/* TODO: replace with official E-Verify logo file once DHS approves the license */}
+                      <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#15803D]/20 bg-[#15803D]/10 px-2.5 py-0.5 text-[12px] font-semibold text-[#15803D]"><ShieldCheck className="h-3.5 w-3.5" />E-Verified Employer · USA</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <span>Monday – Friday, 9:00 am – 6:00 pm</span>
-            <a href={site.linkedin} aria-label="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-3.5 w-3.5" /></a>
-          </div>
+          <a href={site.linkedin} aria-label="LinkedIn" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-3.5 w-3.5" /></a>
         </div>
       </div>
 

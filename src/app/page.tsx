@@ -116,18 +116,18 @@ export default function Home() {
             <Reveal delay={100}><Link href="/industries/" className="btn-outline">View All Industries</Link></Reveal>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {industries.map((ind, i) => (
+            {industries.filter((ind) => ind.hasDetail).map((ind, i) => (
               <Reveal key={ind.slug} delay={i * 80}>
                 <Link href={industryHref(ind)} className="group block overflow-hidden rounded-xl bg-white shadow-[0_14px_36px_-20px_rgba(4,34,87,.35)]">
-                  <div className="relative h-56 overflow-hidden">
+                  <div className="relative aspect-[16/9] overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/images/industry-${i + 1}.jpg`} alt={ind.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={ind.image} alt={ind.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <span className="absolute bottom-4 left-4 flex h-12 w-12 items-center justify-center rounded-lg bg-white text-synetra-blue shadow"><Icon name={ind.icon} /></span>
                   </div>
-                  <div className="p-7">
+                  <div className="p-6">
                     <h3 className="text-xl font-semibold group-hover:text-synetra-blue">{ind.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-synetra-slate">{ind.summary}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-synetra-blue">Learn More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                    <span className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-synetra-blue">Learn More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                   </div>
                 </Link>
               </Reveal>
