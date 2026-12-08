@@ -3,6 +3,9 @@ export const site = {
   short: 'Synetra',
   tagline: 'IT consulting, cloud, AI and technology talent.',
   email: 'info@synetras.com',
+  phone: '+1 (346) 769-3872',
+  phoneHref: 'tel:+13467693872',
+  phoneSchema: '+1-346-769-3872', // E.164-style format for JSON-LD
   locations: ['Tampa, FL, USA', 'Hyderabad, India'],
   linkedin: '#', // TODO: client
 };

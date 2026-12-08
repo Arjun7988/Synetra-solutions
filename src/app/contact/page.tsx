@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Linkedin, Mail, MapPin } from 'lucide-react';
+import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { Logo } from '@/components/Brand';
@@ -27,6 +27,7 @@ export default function ContactPage() {
             <span className="inline-flex self-start rounded-2xl bg-white px-4 py-3 shadow-sm"><Logo className="h-[72px]" /></span>
             <p className="mt-8 font-display text-2xl font-semibold leading-snug text-synetra-navy">One conversation is enough to find out whether we can help.</p>
             <ul className="mt-10 space-y-6 text-[15px] text-synetra-slate">
+              <li className={row}><Phone className={ico} /><a href={site.phoneHref} className="hover:text-synetra-blue">{site.phone}</a></li>
               <li className={row}><Mail className={ico} /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
               {site.locations.map((l, i) => (
                 <li key={l} className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">{['USA Office', 'India Office'][i]}:</span> {l}</span></li>

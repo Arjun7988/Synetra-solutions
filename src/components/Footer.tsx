@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ChevronRight, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
@@ -38,6 +38,7 @@ export default function Footer() {
             {site.locations.map((l) => (
               <li key={l} className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" />{l}</li>
             ))}
+            <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={site.phoneHref} className="hover:text-synetra-blue">{site.phone}</a></li>
             <li className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
           </ul>
         </div>

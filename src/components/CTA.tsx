@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { site } from '@/data/site';
 
 export default function CTA({
@@ -13,9 +13,10 @@ export default function CTA({
           <h2 className="text-3xl font-semibold leading-tight text-synetra-navy sm:text-4xl">{title}</h2>
           <p className="mt-3 text-lg text-synetra-slate">{text}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap [&>*]:justify-center">
           <Link href="/contact/" className="btn-primary">Contact Us <ArrowRight className="h-4 w-4" /></Link>
           <a href={`mailto:${site.email}`} className="btn-outline"><Mail className="h-4 w-4" /> Email Us</a>
+          <a href={site.phoneHref} className="btn-outline"><Phone className="h-4 w-4" /> Call Us</a>
         </div>
       </div>
     </section>

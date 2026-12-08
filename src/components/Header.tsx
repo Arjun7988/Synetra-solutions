@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown, Linkedin, Mail, MapPin, Menu, ShieldCheck, X } from 'lucide-react';
+import { ChevronDown, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import { Logo } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
@@ -72,6 +72,7 @@ export default function Header() {
                 <div key={half} className="marquee-half flex shrink-0" aria-hidden={half === 1 || undefined}>
                   {[0, 1].map((rep) => (
                     <div key={rep} className="marquee-set flex shrink-0 items-center gap-16 pr-16" aria-hidden={rep === 1 || undefined}>
+                      <a href={site.phoneHref} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Phone className="h-4 w-4 text-synetra-blue" />{site.phone}</a>
                       <a href={`mailto:${site.email}`} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Mail className="h-4 w-4 text-synetra-blue" />{site.email}</a>
                       <span className="flex items-center gap-2 whitespace-nowrap"><MapPin className="h-4 w-4 text-synetra-blue" />{site.locations.join(' · ')}</span>
                       {/* TODO: replace with official E-Verify logo file once DHS approves the license */}
