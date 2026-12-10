@@ -1,6 +1,6 @@
 # Project status: Synetra Solutions website
 
-_Last updated: 2026-12-10, at commit `5bee883` on `main`_
+_Last updated: 2026-12-10, on `main`_
 
 Update this file after significant changes (see [CLAUDE.md](CLAUDE.md)).
 
@@ -57,9 +57,9 @@ Site-wide features: sticky header with dropdowns, mobile drawer, top info-bar ma
 
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-10 | (uncommitted) | Added Privacy Policy and Terms of Service pages (shared `components/Legal.tsx`). Added `site.address`, `site.legalUpdated` and `addressLine` to `site.ts`. Footer bottom bar now has the legal links (centred and stacked below `lg`). There is no sitemap in the project. Build passes (19 pages), tested at 1280 and 375px |
-| 2026-12-10 | (uncommitted) | Top info bar now shows on mobile. Under `md` it is 34px tall with `text-xs`, 14px icons, a 20s loop and `gap-10`, and the LinkedIn icon is hidden. Desktop is unchanged (40px, 38s, `gap-16`). With reduced motion it shows one static set that scrolls sideways (scrollbar hidden). Tested at 375, 414 and 768px plus reduced motion; build passes |
-| 2026-12-10 | (uncommitted) | Added `CLAUDE.md` and `PROJECT_STATUS.md` after a full repo review. No application code changed |
+| 2026-12-10 | a8001ba | Added Privacy Policy and Terms of Service pages (shared `components/Legal.tsx`). Added `site.address`, `site.legalUpdated` and `addressLine` to `site.ts`. Footer bottom bar now has the legal links (centred and stacked below `lg`). There is no sitemap in the project. Build passes (19 pages), tested at 1280 and 375px |
+| 2026-12-10 | e8eee84 | Top info bar now shows on mobile. Under `md` it is 34px tall with `text-xs`, 14px icons, a 20s loop and `gap-10`, and the LinkedIn icon is hidden. Desktop is unchanged (40px, 38s, `gap-16`). With reduced motion it shows one static set that scrolls sideways (scrollbar hidden). Tested at 375, 414 and 768px plus reduced motion; build passes |
+| 2026-12-10 | 5ecab28 | Added `CLAUDE.md` and `PROJECT_STATUS.md` after a full repo review. No application code changed |
 | 2026-12-08 | 5bee883 | Phone number +1 (346) 769-3872 added site-wide |
 | 2026-12-07 | 3151197 | Netlify config added |
 | 2026-12-07 | c1996df | Industries: finance and retail banners and overview images, Insurance and Telecom added, shorter cards, top-bar marquee |
