@@ -3,9 +3,12 @@ export const site = {
   short: 'Synetra',
   tagline: 'IT consulting, cloud, AI and technology talent.',
   email: 'info@synetras.com',
-  phone: '+1 (346) 769-3872',
-  phoneHref: 'tel:+13467693872',
-  phoneSchema: '+1-346-769-3872', // E.164-style format for JSON-LD
+  // Phone: show it with the PhoneLink component (Brand.tsx), never as raw text.
+  phone: '775-796-3872',
+  phoneVanity: '775-SYNETRA',
+  phoneDisplay: '775-SYNETRA (775-796-3872)',
+  phoneHref: 'tel:+17757963872',
+  phoneSchema: '+1-775-796-3872', // format for JSON-LD
   // US office (full postal address). Shown everywhere as addressText, linked to mapsUrl.
   address: { line1: '7320 East Fletcher', city: 'Tampa', state: 'FL', zip: '33637', country: 'USA' },
   addressText: '7320 East Fletcher, Tampa, FL 33637 (USA)',

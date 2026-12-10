@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { site } from '@/data/site';
+import { phoneLinkProps } from './Brand';
 
 export default function CTA({
   title = 'Ready to start your next technology project?',
@@ -16,7 +17,7 @@ export default function CTA({
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap [&>*]:justify-center">
           <Link href="/contact/" className="btn-primary">Contact Us <ArrowRight className="h-4 w-4" /></Link>
           <a href={`mailto:${site.email}`} className="btn-outline"><Mail className="h-4 w-4" /> Email Us</a>
-          <a href={site.phoneHref} className="btn-outline"><Phone className="h-4 w-4" /> Call Us</a>
+          <a {...phoneLinkProps} className="btn-outline"><Phone className="h-4 w-4" /> Call {site.phoneVanity}</a>
         </div>
       </div>
     </section>

@@ -63,7 +63,7 @@ function validate(field: Field, v: Values): string | undefined {
   }
 }
 
-/** Formats a 10-digit number typed without a + as (346) 769-3872. Anything else is left as typed. */
+/** Formats a 10-digit number typed without a + as (555) 123-4567. Anything else is left as typed. */
 function formatPhone(raw: string) {
   if (raw.includes('+') || !/^[\d\s().-]*$/.test(raw)) return raw;
   const d = raw.replace(/\D/g, '');
@@ -232,7 +232,7 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor={id('phone')} className={label}>Phone</label>
-          <input {...common('phone')} type="tel" inputMode="tel" autoComplete="tel" placeholder="(346) 769-3872" />
+          <input {...common('phone')} type="tel" inputMode="tel" autoComplete="tel" placeholder="(555) 123-4567" />
           {err('phone')}
         </div>
         <div>

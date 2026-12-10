@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
-import { AddressLink, Logo, linkedinLinkProps } from './Brand';
+import { AddressLink, Logo, PhoneLink, linkedinLinkProps } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
@@ -73,7 +73,7 @@ export default function Header() {
                 <div key={half} className="marquee-half flex shrink-0" aria-hidden={half === 1 || undefined}>
                   {[0, 1].map((rep) => (
                     <div key={rep} className="marquee-set flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16" aria-hidden={rep === 1 || undefined}>
-                      <a href={site.phoneHref} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2"><Phone className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.phone}</a>
+                      <PhoneLink variant="short" tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap md:gap-2" icon={<Phone className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />} />
                       <a href={`mailto:${site.email}`} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2"><Mail className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.email}</a>
                       <AddressLink tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2" icon={<MapPin className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />} />
                       <span className="flex items-center gap-1.5 whitespace-nowrap md:gap-2"><MapPin className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.indiaOffice}</span>
@@ -143,7 +143,7 @@ export default function Header() {
           <div className="min-w-0 space-y-2">
             <AddressLink className="flex items-start gap-2 hover:text-synetra-blue" icon={<MapPin className="mt-0.5 h-4 w-4 shrink-0 text-synetra-blue" />} />
             <p className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-synetra-blue" />{site.indiaOffice}</p>
-            <a href={site.phoneHref} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Phone className="h-4 w-4 shrink-0 text-synetra-blue" />{site.phone}</a>
+            <PhoneLink className="flex items-start gap-2" icon={<Phone className="mt-0.5 h-4 w-4 shrink-0 text-synetra-blue" />} />
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-synetra-blue"><Mail className="h-4 w-4 shrink-0 text-synetra-blue" /><span className="truncate">{site.email}</span></a>
           </div>
           <a {...linkedinLinkProps} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue shadow-sm transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-4 w-4" /></a>

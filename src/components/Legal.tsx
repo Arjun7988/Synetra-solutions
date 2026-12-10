@@ -1,5 +1,5 @@
 import { site } from '@/data/site';
-import { AddressLink } from './Brand';
+import { AddressLink, PhoneLink as BrandPhoneLink } from './Brand';
 
 /* Shared building blocks for the Privacy Policy and Terms of Service pages. */
 
@@ -42,14 +42,15 @@ export function Labelled({ label, children }: { label: string; children: React.R
 
 export const linkClass = 'font-medium text-synetra-blue underline-offset-4 hover:underline';
 export const EmailLink = () => <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a>;
-export const PhoneLink = () => <a href={site.phoneHref} className={`${linkClass} whitespace-nowrap`}>{site.phone}</a>;
+/** Phone inside a sentence (e.g. the Terms SMS "Help" line). */
+export const PhoneLink = () => <BrandPhoneLink variant="inline" />;
 
 export function LegalContact() {
   return (
     <address className="mt-6 rounded-xl border border-synetra-line bg-synetra-mist p-6 not-italic sm:p-8">
       <p className="font-display text-lg font-semibold text-synetra-navy">{site.name}</p>
       <p className="mt-2"><AddressLink className={linkClass} /></p>
-      <p className="mt-1"><PhoneLink /></p>
+      <p className="mt-1"><BrandPhoneLink /></p>
       <p className="mt-1"><EmailLink /></p>
     </address>
   );

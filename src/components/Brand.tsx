@@ -4,6 +4,31 @@ import {
 } from 'lucide-react';
 import { site, mapsUrl } from '@/data/site';
 
+/** Spread onto every phone <a> (e.g. the CTA button): tel: link + spoken label. */
+export const phoneLinkProps = {
+  href: site.phoneHref,
+  'aria-label': `Call ${site.name} at ${site.phone}`,
+} as const;
+
+/**
+ * The company phone as a tel: link: "775-SYNETRA" (semibold navy) + "(775-796-3872)" (normal slate).
+ * variant "stack": the number drops to a second line below sm (cards, footer, drawer)
+ * variant "inline": flows inside a sentence; each part stays unbroken
+ * variant "short": "775-SYNETRA" only below md (top bar)
+ */
+export function PhoneLink({ variant = 'stack', className = '', icon, tabIndex }: { variant?: 'stack' | 'inline' | 'short'; className?: string; icon?: React.ReactNode; tabIndex?: number }) {
+  const number = { stack: 'block sm:inline', inline: '', short: 'hidden md:inline' }[variant];
+  return (
+    <a {...phoneLinkProps} tabIndex={tabIndex} className={`group ${className}`}>
+      {icon}
+      <span className="min-w-0">
+        <span className="whitespace-nowrap font-semibold text-synetra-navy transition-colors group-hover:text-synetra-blue">{site.phoneVanity}</span>{' '}
+        <span className={`whitespace-nowrap font-normal text-synetra-slate transition-colors group-hover:text-synetra-blue ${number}`}>({site.phone})</span>
+      </span>
+    </a>
+  );
+}
+
 /** The full US address as a Google Maps link (new tab). Use this wherever the full address is shown. */
 export function AddressLink({ className = '', tabIndex, icon }: { className?: string; tabIndex?: number; icon?: React.ReactNode }) {
   return (

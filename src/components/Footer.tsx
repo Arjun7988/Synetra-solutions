@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import { AddressLink, linkedinLinkProps } from './Brand';
+import { AddressLink, PhoneLink, linkedinLinkProps } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
@@ -38,7 +38,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-4 text-[15px] text-synetra-slate">
             <li><AddressLink className="flex gap-3 hover:text-synetra-blue" icon={<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" />} /></li>
             <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" />{site.indiaOffice}</li>
-            <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={site.phoneHref} className="hover:text-synetra-blue">{site.phone}</a></li>
+            <li><PhoneLink className="flex gap-3" icon={<Phone className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" />} /></li>
             <li className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
           </ul>
           <a {...linkedinLinkProps} className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-synetra-blue shadow-sm transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-4 w-4" /></a>

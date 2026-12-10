@@ -70,6 +70,7 @@ src/
     Reveal.tsx (client)      Fade-in on scroll (IntersectionObserver)
     Brand.tsx                Logo, Icon map, PixelMarker, Eyebrow, Swoosh, PixelMosaic, CircuitLines,
                              linkedinLinkProps (spread onto every LinkedIn link: URL, new tab, rel, aria-label),
+                             PhoneLink / phoneLinkProps (company phone: 775-SYNETRA + number, tel: link, aria-label),
                              AddressLink (the full US address as a Google Maps link, new tab; use it wherever the address appears)
     ServiceSections.tsx      Renderer for custom section layouts (shared by services and industries)
     ServiceHighlight.tsx     "Signature" section for standard service pages
@@ -138,7 +139,7 @@ scripts/get-images.mjs       Stock photo downloader
 
 ## Common tasks
 
-- **Edit contact details**: `src/data/site.ts` only; never hard-code them in components. The phone number has three forms there: display, `tel:` href, and the JSON-LD format. The US address is `site.address` (parts, used by JSON-LD and `mapsUrl`) plus `site.addressText` (the display line). Keep the two in sync. The India office is `site.indiaOffice`.
+- **Edit contact details**: `src/data/site.ts` only; never hard-code them in components. The phone is `phone` (775-796-3872), `phoneVanity` (775-SYNETRA), `phoneDisplay`, `phoneHref` (tel:) and `phoneSchema` (JSON-LD). Always render it with `PhoneLink` from `Brand.tsx` (variants `stack`, `inline`, `short`), or spread `phoneLinkProps` for custom links such as the CTA button. The US address is `site.address` (parts, used by JSON-LD and `mapsUrl`) plus `site.addressText` (the display line). Keep the two in sync. The India office is `site.indiaOffice`.
 - **Add a service or industry page**: add the entry with `detail` and `hasDetail: true` in the data file, add its image(s) under `public/images/`, then run `npm run build`. Menus, footer and cards update automatically.
 - **Change slider text**: `src/components/HeroSlider.tsx`.
 - **Contact form (Netlify Forms)**: `public/__forms.html` is the hidden copy Netlify detects at deploy time. Its field names must match `src/components/ContactForm.tsx` exactly, so add or rename a field in both. The form POSTs url-encoded data to `/__forms.html`. That only works on Netlify: under `npm run dev` it returns 405 and the form shows its error message. Form detection must be enabled in the Netlify UI. Submissions and notification emails are under Site → Forms.
