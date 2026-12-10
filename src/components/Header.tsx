@@ -63,18 +63,19 @@ export default function Header() {
   return (
     <>
       {/* Top info bar */}
-      <div className="hidden border-b border-synetra-line bg-synetra-mist text-[13px] text-synetra-navy md:block">
-        <div className="container-site flex h-10 items-center gap-6">
-          {/* Marquee: 2 identical halves, each holding the item set twice so a half is wider than the bar; the track slides -50% for a seamless loop. */}
-          <div className="marquee relative min-w-0 flex-1 overflow-hidden">
+      <div className="border-b border-synetra-line bg-synetra-mist text-xs text-synetra-navy md:text-[13px]">
+        <div className="container-site flex h-[34px] items-center gap-6 md:h-10">
+          {/* Marquee: 2 identical halves, each holding the item set twice so a half is wider than the bar; the track slides -50% for a seamless loop.
+              Gap inside a set equals the set's right padding, so every item is spaced equally, including across the loop seam. */}
+          <div className="marquee relative min-w-0 flex-1">
             <div className="marquee-track flex w-max">
               {[0, 1].map((half) => (
                 <div key={half} className="marquee-half flex shrink-0" aria-hidden={half === 1 || undefined}>
                   {[0, 1].map((rep) => (
-                    <div key={rep} className="marquee-set flex shrink-0 items-center gap-16 pr-16" aria-hidden={rep === 1 || undefined}>
-                      <a href={site.phoneHref} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Phone className="h-4 w-4 text-synetra-blue" />{site.phone}</a>
-                      <a href={`mailto:${site.email}`} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Mail className="h-4 w-4 text-synetra-blue" />{site.email}</a>
-                      <span className="flex items-center gap-2 whitespace-nowrap"><MapPin className="h-4 w-4 text-synetra-blue" />{site.locations.join(' · ')}</span>
+                    <div key={rep} className="marquee-set flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16" aria-hidden={rep === 1 || undefined}>
+                      <a href={site.phoneHref} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2"><Phone className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.phone}</a>
+                      <a href={`mailto:${site.email}`} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2"><Mail className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.email}</a>
+                      <span className="flex items-center gap-1.5 whitespace-nowrap md:gap-2"><MapPin className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.locations.join(' · ')}</span>
                       {/* TODO: replace with official E-Verify logo file once DHS approves the license */}
                       <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#15803D]/20 bg-[#15803D]/10 px-2.5 py-0.5 text-[12px] font-semibold text-[#15803D]"><ShieldCheck className="h-3.5 w-3.5" />E-Verified Employer · USA</span>
                     </div>
@@ -83,7 +84,7 @@ export default function Header() {
               ))}
             </div>
           </div>
-          <a href={site.linkedin} aria-label="LinkedIn" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-3.5 w-3.5" /></a>
+          <a href={site.linkedin} aria-label="LinkedIn" className="hidden h-7 w-7 md:flex shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-3.5 w-3.5" /></a>
         </div>
       </div>
 

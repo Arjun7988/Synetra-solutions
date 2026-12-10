@@ -42,13 +42,18 @@
 
 /* Top info bar marquee (right → left, seamless: track holds two identical halves) */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 38s linear infinite; }
+.marquee { overflow: hidden; }
+.marquee-track { animation: marquee 20s linear infinite; }
+@media (min-width: 768px) { .marquee-track { animation-duration: 38s; } }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .kenburns, .pixel-shimmer { animation: none; }
-  .marquee-track { animation: none; width: 100%; justify-content: center; }
+  /* Marquee: one static set, swipeable sideways when it doesn't fit; scrollbar hidden. Auto margins centre it when it fits. */
+  .marquee { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .marquee::-webkit-scrollbar { display: none; }
+  .marquee-track { animation: none; margin-inline: auto; }
   .marquee-half + .marquee-half, .marquee-set + .marquee-set { display: none; }
   .marquee-set { padding-right: 0; }
 }
