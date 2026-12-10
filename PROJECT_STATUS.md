@@ -1,0 +1,71 @@
+# Project status: Synetra Solutions website
+
+_Last updated: 2026-12-10, at commit `5bee883` on `main`_
+
+Update this file after significant changes (see [CLAUDE.md](CLAUDE.md)).
+
+## Summary
+
+The static Next.js 14 marketing site is complete for 7 core pages, with detail pages for all 6 services and 3 of the 5 industries. On 2026-12-10 a clean `npm ci` and `npm run build` succeeded: 17 static pages, no type errors. A Netlify config is in place.
+
+## Verified environment (2026-12-10)
+
+| Check | Result |
+|---|---|
+| Git remote | `origin` → `https://github.com/Arjun7988/Synetra-solutions.git` |
+| GitHub auth | `gh` logged in as `Arjun7988` (HTTPS, `repo` scope). `git ls-remote` works |
+| Sync | Local `main` = `origin/main` = `5bee883`. Working tree clean |
+| Local toolchain | Node 22.11.0, npm 10.9.0 (Netlify uses Node 20) |
+| Build | `npm ci` + `npm run build` pass, output in `out/` |
+| Secrets scan | No API keys, tokens or `process.env` usage in the repo |
+| Netlify | `netlify.toml` present. Site linkage and deploy status are not visible from the repo |
+
+## Pages and features
+
+| Route | Status |
+|---|---|
+| `/` Home | Done: hero slider (3 slides), feature boxes, about, services, industries, stats counter, process steps, CTA |
+| `/about/` | Done |
+| `/contact/` | Done. Form validates, then opens a `mailto:` link (no backend submission) |
+| `/services/` | Done, overview of 6 services |
+| `/services/<slug>/` | All 6 built: ai-solutions, project-solutions, staffing-solutions, executive-search, data-intelligence, environmental-data-science |
+| `/industries/` | Done, overview of 5 industries |
+| `/industries/<slug>/` | 3 built: financial-services, consumer-retail, healthcare-life-sciences. **Insurance and Telecommunications have no detail page** (they link to anchors on `/industries/`) |
+| `/privacy-policy/` | Done. Client-supplied text, linked in the footer bottom bar (not in the navbar) |
+| `/terms-of-service/` | Done. Client-supplied text (includes SMS terms), linked in the footer bottom bar |
+| 404 | Done |
+
+Site-wide features: sticky header with dropdowns, mobile drawer, top info-bar marquee on all screen sizes (phone, email, locations, E-Verify badge; LinkedIn icon from `md` up), footer, Organization JSON-LD, per-page metadata, reveal-on-scroll animations, reduced-motion support, skip link.
+
+## Open items
+
+### Needs client input
+- [ ] `site.linkedin` is `'#'`. Needs the real LinkedIn URL (`src/data/site.ts`).
+- [ ] Home stats (`10+`, `250+`, `3`) are placeholders marked `TODO: client` (`src/data/site.ts`). Also, "3 core industries" no longer matches the 5 industries listed.
+- [ ] E-Verify badge is a text and icon placeholder until there's an approved official logo (`src/components/Header.tsx`).
+- [ ] Content for Insurance and Telecommunications detail pages.
+
+### Technical, recommended (none done yet, all need approval)
+- [ ] **Security:** `next@14.2.15` is flagged as deprecated with a security vulnerability (npm warning, see the Next.js security update of 2025-12-11). Upgrade to the latest patched 14.2.x release and re-test. The site is a static export, which limits exposure, but the upgrade is still advised.
+- [ ] **Public zip:** `public/synetra-website-preview.zip` (~880 KB) is an old source-code snapshot from Nov 18. Nothing links to it, but everything in `public/` is deployed, so it is downloadable from the live site. Consider removing it.
+- [ ] Contact form: connect Formspree or Web3Forms (public form ID only) so submissions don't depend on the visitor's email app.
+- [ ] Stale docs: `README.md` still describes the early preview (only `ai-solutions` and `financial-services` detail pages, "3 industries", placeholder images). `PREVIEW.md` mentions Sora headings and "no stock imagery", which no longer applies (the site uses Poppins and stock photos). Update or archive both.
+- [ ] Netlify caches `/images/*` as immutable for 1 year. Rename images when you replace them.
+- [ ] No ESLint config and no tests. Only the TypeScript check runs at build time.
+
+## Change log
+
+| Date | Commit | Change |
+|---|---|---|
+| 2026-12-10 | (uncommitted) | Added Privacy Policy and Terms of Service pages (shared `components/Legal.tsx`). Added `site.address`, `site.legalUpdated` and `addressLine` to `site.ts`. Footer bottom bar now has the legal links (centred and stacked below `lg`). There is no sitemap in the project. Build passes (19 pages), tested at 1280 and 375px |
+| 2026-12-10 | (uncommitted) | Top info bar now shows on mobile. Under `md` it is 34px tall with `text-xs`, 14px icons, a 20s loop and `gap-10`, and the LinkedIn icon is hidden. Desktop is unchanged (40px, 38s, `gap-16`). With reduced motion it shows one static set that scrolls sideways (scrollbar hidden). Tested at 375, 414 and 768px plus reduced motion; build passes |
+| 2026-12-10 | (uncommitted) | Added `CLAUDE.md` and `PROJECT_STATUS.md` after a full repo review. No application code changed |
+| 2026-12-08 | 5bee883 | Phone number +1 (346) 769-3872 added site-wide |
+| 2026-12-07 | 3151197 | Netlify config added |
+| 2026-12-07 | c1996df | Industries: finance and retail banners and overview images, Insurance and Telecom added, shorter cards, top-bar marquee |
+| 2026-12-04 | a450bfb | Client content, locations, logo update, fixes |
+| 2026-12-02 | 00d0dc4 | Simpler Home and About content |
+| 2026-11-30 | 2dcd60b | Full services and industries content, new logo, light theme, contact fix |
+| 2026-11-21 | 708f912 | v3: corporate design, banner slider, stock photos |
+| 2026-11-19 | a19cf59 | v2: motion-first redesign, nav order |
+| 2026-11-17 | b4774cc / bbb9b5e | Initial commit |
