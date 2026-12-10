@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's talk about what you're building."
-        text="Share a few details and a consultant will get back to you within one business day."
+        text="Share a few details and a consultant will get back to you as soon as possible."
         crumbs={[{ label: 'Contact Us' }]}
       />
       <section className="pb-24 pt-20 sm:pt-28">

@@ -177,7 +177,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CTA title="Let's work together" text="Tell us what you need. We'll get back to you within one business day." />
+      <CTA title="Let's work together" text="Tell us what you need. We'll get back to you as soon as possible." />
     </>
   );
 }

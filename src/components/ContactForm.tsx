@@ -170,7 +170,7 @@ export default function ContactForm() {
       <div className="flex flex-col items-start rounded-[2rem] border border-synetra-line bg-white p-8 sm:p-10" role="status">
         <CheckCircle2 className="h-12 w-12 text-green-600" aria-hidden />
         <h2 ref={successRef} tabIndex={-1} className="mt-5 text-2xl font-semibold outline-none">Thank you!</h2>
-        <p className="mt-3 text-synetra-slate">Your enquiry has been received. Our team will get back to you within one business day.</p>
+        <p className="mt-3 text-synetra-slate">Your enquiry has been received. Our team will get back to you as soon as possible.</p>
         <button type="button" onClick={reset} className="btn-outline mt-8">Send another message</button>
       </div>
     );
