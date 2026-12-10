@@ -2,11 +2,12 @@ import { site, addressLine } from '@/data/site';
 
 /* Shared building blocks for the Privacy Policy and Terms of Service pages. */
 
-export function LegalBody({ children }: { children: React.ReactNode }) {
+export function LegalBody({ children, effectiveDate = true }: { children: React.ReactNode; effectiveDate?: boolean }) {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-3xl px-5 py-16 text-[16px] leading-relaxed text-synetra-slate sm:px-8">
-        <p className="text-sm text-synetra-slate/80">Effective Date: {site.legalUpdated}</p>
+      {/* First child never adds top margin, so the column starts at the same height with or without the date line */}
+      <div className="mx-auto max-w-3xl px-5 py-16 text-[16px] leading-relaxed text-synetra-slate sm:px-8 [&>*:first-child]:mt-0">
+        {effectiveDate && <p className="text-sm text-synetra-slate/80">Effective Date: {site.legalUpdated}</p>}
         {children}
       </div>
     </section>

@@ -2,6 +2,15 @@ import Link from 'next/link';
 import {
   Brain, Crown, Users, Server, Database, Leaf, Landmark, ShoppingBag, HeartPulse, PhoneCall, ShieldCheck, ShoppingCart, ScanSearch, Target, Lightbulb, Network, Gauge, Award, Globe2, PiggyBank, Workflow, TrendingUp, Rocket, Plug, Layers, Cloud, AudioLines, Bot, ClipboardList, UserMinus, CalendarClock, Shuffle, Zap, Satellite, BarChart3, Lock, Truck, SlidersHorizontal, type LucideIcon,
 } from 'lucide-react';
+import { site } from '@/data/site';
+
+/** Spread onto every LinkedIn <a>: opens the company profile in a new tab. */
+export const linkedinLinkProps = {
+  href: site.linkedin,
+  target: '_blank',
+  rel: 'noopener noreferrer',
+  'aria-label': 'Synetra Solutions on LinkedIn',
+} as const;
 
 /* ---------- Logo ---------- */
 export function Logo({ variant = 'color', className = 'h-11' }: { variant?: 'color' | 'white'; className?: string }) {

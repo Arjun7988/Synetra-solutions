@@ -42,7 +42,12 @@
 
 /* Top info bar marquee (right → left, seamless: track holds two identical halves) */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { overflow: hidden; }
+/* Soft fade on the right edge so items disappear before the LinkedIn icon */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
 .marquee-track { animation: marquee 20s linear infinite; }
 @media (min-width: 768px) { .marquee-track { animation-duration: 38s; } }
 .marquee:hover .marquee-track { animation-play-state: paused; }

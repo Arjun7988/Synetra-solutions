@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import { Logo } from './Brand';
+import { Logo, linkedinLinkProps } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
@@ -16,7 +16,6 @@ export default function Footer() {
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-synetra-slate">
             Synetra Solutions is an IT consulting partner for AI, cloud, data, IT project delivery and technology talent.
           </p>
-          <a href={site.linkedin} aria-label="LinkedIn" className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-synetra-blue shadow-sm transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-4 w-4" /></a>
         </div>
         <div>
           <p className={head}>Services</p>
@@ -41,6 +40,7 @@ export default function Footer() {
             <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={site.phoneHref} className="hover:text-synetra-blue">{site.phone}</a></li>
             <li className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-synetra-blue" /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
           </ul>
+          <a {...linkedinLinkProps} className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-synetra-blue shadow-sm transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-4 w-4" /></a>
         </div>
       </div>
       <div className="border-t border-synetra-line bg-white">

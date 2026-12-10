@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
-import { Logo } from './Brand';
+import { Logo, linkedinLinkProps } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
@@ -64,7 +64,7 @@ export default function Header() {
     <>
       {/* Top info bar */}
       <div className="border-b border-synetra-line bg-synetra-mist text-xs text-synetra-navy md:text-[13px]">
-        <div className="container-site flex h-[34px] items-center gap-6 md:h-10">
+        <div className="container-site flex h-[34px] items-center gap-3 md:h-10 md:gap-6">
           {/* Marquee: 2 identical halves, each holding the item set twice so a half is wider than the bar; the track slides -50% for a seamless loop.
               Gap inside a set equals the set's right padding, so every item is spaced equally, including across the loop seam. */}
           <div className="marquee relative min-w-0 flex-1">
@@ -84,7 +84,8 @@ export default function Header() {
               ))}
             </div>
           </div>
-          <a href={site.linkedin} aria-label="LinkedIn" className="hidden h-7 w-7 md:flex shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-3.5 w-3.5" /></a>
+          {/* Fixed at the right end, outside the marquee (which fades out before it) */}
+          <a {...linkedinLinkProps} className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue transition hover:bg-synetra-blue hover:text-white md:h-7 md:w-7"><Linkedin className="h-3.5 w-3.5" /></a>
         </div>
       </div>
 
@@ -137,6 +138,13 @@ export default function Header() {
           <Link href="/contact/" className="block border-b border-synetra-line py-3.5 font-medium text-synetra-navy">Contact Us</Link>
           <Link href="/contact/" className="btn-primary mt-6 w-full justify-center">Get in Touch</Link>
         </nav>
+        <div className="flex items-center justify-between gap-4 border-t border-synetra-line bg-synetra-mist px-5 py-4 text-sm text-synetra-navy">
+          <div className="min-w-0 space-y-2">
+            <a href={site.phoneHref} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Phone className="h-4 w-4 shrink-0 text-synetra-blue" />{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-synetra-blue"><Mail className="h-4 w-4 shrink-0 text-synetra-blue" /><span className="truncate">{site.email}</span></a>
+          </div>
+          <a {...linkedinLinkProps} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-synetra-blue shadow-sm transition hover:bg-synetra-blue hover:text-white"><Linkedin className="h-4 w-4" /></a>
+        </div>
       </aside>
     </>
   );

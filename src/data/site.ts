@@ -9,7 +9,7 @@ export const site = {
   locations: ['Tampa, FL, USA', 'Hyderabad, India'],
   address: { line1: '7320 East Fletcher', city: 'Tampa', state: 'FL', zip: '33637', country: 'USA' },
   legalUpdated: 'December 10, 2026', // Effective Date on the Privacy Policy and Terms of Service pages
-  linkedin: '#', // TODO: client
+  linkedin: 'https://www.linkedin.com/in/synetra-solutions-921639455/',
 };
 
 /** One-line postal address, e.g. "7320 East Fletcher, Tampa, FL 33637". */

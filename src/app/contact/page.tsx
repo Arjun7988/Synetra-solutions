@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
-import { Logo } from '@/components/Brand';
+import { Logo, linkedinLinkProps } from '@/components/Brand';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function ContactPage() {
               {site.locations.map((l, i) => (
                 <li key={l} className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">{['USA Office', 'India Office'][i]}:</span> {l}</span></li>
               ))}
-              <li className={row}><Linkedin className={ico} /><a href={site.linkedin} className="hover:text-synetra-blue">Follow us on LinkedIn</a></li>
+              <li className={row}><Linkedin className={ico} /><a {...linkedinLinkProps} className="hover:text-synetra-blue">Follow us on LinkedIn</a></li>
             </ul>
             <span aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 grid grid-cols-3 gap-2.5 opacity-10">
               {[1, 1, 0, 1, 1, 1, 0, 1, 0].map((v, i) => <span key={i} className={`h-8 w-8 rounded-[6px] ${v ? 'bg-synetra-sky' : ''}`} />)}

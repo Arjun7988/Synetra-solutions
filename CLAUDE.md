@@ -68,7 +68,8 @@ src/
     ContactForm.tsx (client) Validates the fields, then opens a mailto: link (no backend)
     Counter.tsx (client)     Animated stat numbers
     Reveal.tsx (client)      Fade-in on scroll (IntersectionObserver)
-    Brand.tsx                Logo, Icon map, PixelMarker, Eyebrow, Swoosh, PixelMosaic, CircuitLines
+    Brand.tsx                Logo, Icon map, PixelMarker, Eyebrow, Swoosh, PixelMosaic, CircuitLines,
+                             linkedinLinkProps (spread onto every LinkedIn link: URL, new tab, rel, aria-label)
     ServiceSections.tsx      Renderer for custom section layouts (shared by services and industries)
     ServiceHighlight.tsx     "Signature" section for standard service pages
     Legal.tsx                Layout pieces for the legal pages (body column, headings, lists, contact card)
