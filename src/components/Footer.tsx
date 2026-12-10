@@ -44,8 +44,13 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-synetra-line bg-white">
-        <div className="container-site flex flex-col gap-2 py-5 text-sm text-synetra-slate sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col items-center gap-2.5 py-5 text-center text-sm text-synetra-slate lg:flex-row lg:justify-between lg:gap-6 lg:text-left">
           <p>© {new Date().getFullYear()} Synetra Solutions. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex items-center gap-2">
+            <Link href="/privacy-policy/" className="underline-offset-4 transition-colors hover:text-synetra-blue hover:underline">Privacy Policy</Link>
+            <span aria-hidden>·</span>
+            <Link href="/terms-of-service/" className="underline-offset-4 transition-colors hover:text-synetra-blue hover:underline">Terms of Service</Link>
+          </nav>
           <a href="https://vspinnovations.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-navy transition-colors hover:text-synetra-blue">Developed by VSP Innovations</a>
         </div>
       </div>

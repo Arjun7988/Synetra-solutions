@@ -7,8 +7,13 @@ export const site = {
   phoneHref: 'tel:+13467693872',
   phoneSchema: '+1-346-769-3872', // E.164-style format for JSON-LD
   locations: ['Tampa, FL, USA', 'Hyderabad, India'],
+  address: { line1: '7320 East Fletcher', city: 'Tampa', state: 'FL', zip: '33637', country: 'USA' },
+  legalUpdated: 'December 10, 2026', // Effective Date on the Privacy Policy and Terms of Service pages
   linkedin: '#', // TODO: client
 };
+
+/** One-line postal address, e.g. "7320 East Fletcher, Tampa, FL 33637". */
+export const addressLine = `${site.address.line1}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
 
 export const stats = [
   // TODO: client — replace with real numbers
