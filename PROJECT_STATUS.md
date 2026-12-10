@@ -26,7 +26,7 @@ The static Next.js 14 marketing site is complete for 7 core pages, with detail p
 |---|---|
 | `/` Home | Done: hero slider (3 slides), feature boxes, about, services, industries, stats counter, process steps, CTA |
 | `/about/` | Done |
-| `/contact/` | Done. Form validates, then opens a `mailto:` link (no backend submission) |
+| `/contact/` | Done. Netlify Forms form (`contact`) with full field validation, honeypot and success/error states. **Real submissions can only be tested on the live site** |
 | `/services/` | Done, overview of 6 services |
 | `/services/<slug>/` | All 6 built: ai-solutions, project-solutions, staffing-solutions, executive-search, data-intelligence, environmental-data-science |
 | `/industries/` | Done, overview of 5 industries |
@@ -47,7 +47,7 @@ Site-wide features: sticky header with dropdowns, mobile drawer, top info-bar ma
 ### Technical, recommended (none done yet, all need approval)
 - [ ] **Security:** `next@14.2.15` is flagged as deprecated with a security vulnerability (npm warning, see the Next.js security update of 2025-12-11). Upgrade to the latest patched 14.2.x release and re-test. The site is a static export, which limits exposure, but the upgrade is still advised.
 - [ ] **Public zip:** `public/synetra-website-preview.zip` (~880 KB) is an old source-code snapshot from Nov 18. Nothing links to it, but everything in `public/` is deployed, so it is downloadable from the live site. Consider removing it.
-- [ ] Contact form: connect Formspree or Web3Forms (public form ID only) so submissions don't depend on the visitor's email app.
+- [ ] Netlify Forms: confirm form detection is enabled, check that the `contact` form appears after the first deploy, set up the notification email, and send one real test from the live site.
 - [ ] Stale docs: `README.md` still describes the early preview (only `ai-solutions` and `financial-services` detail pages, "3 industries", placeholder images). `PREVIEW.md` mentions Sora headings and "no stock imagery", which no longer applies (the site uses Poppins and stock photos). Update or archive both.
 - [ ] Netlify caches `/images/*` as immutable for 1 year. Rename images when you replace them.
 - [ ] No ESLint config and no tests. Only the TypeScript check runs at build time.
@@ -56,6 +56,7 @@ Site-wide features: sticky header with dropdowns, mobile drawer, top info-bar ma
 
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-10 | (uncommitted) | Contact form rebuilt on Netlify Forms: `public/__forms.html` detection form; validation for name, email, phone (auto-formats 10 digits), company, service (+ Other), message (20–1000 chars, live counter) and privacy consent; on-blur and live re-validation, red/green borders, aria-invalid/aria-describedby, focus moves to the first invalid field; honeypot; sending spinner with double-submit guard; success and error states. `?service=` pre-select kept. Every rule tested in dev (submission mocked) at 1280 and 375px; build passes |
 | 2026-12-10 | bfcc2d9 | Real LinkedIn URL in `site.linkedin`. All LinkedIn links use `linkedinLinkProps` (`Brand.tsx`): new tab, `noopener noreferrer`, aria-label "Synetra Solutions on LinkedIn". Top bar icon shows on mobile (26px circle, 14px glyph) fixed at the right, with the marquee fading out before it. Icon added to the mobile drawer (with phone and email). Footer icon moved under the contact details. Effective Date removed from Terms of Service (still on Privacy Policy). Tested at 375px; build passes |
 | 2026-12-10 | a8001ba | Added Privacy Policy and Terms of Service pages (shared `components/Legal.tsx`). Added `site.address`, `site.legalUpdated` and `addressLine` to `site.ts`. Footer bottom bar now has the legal links (centred and stacked below `lg`). There is no sitemap in the project. Build passes (19 pages), tested at 1280 and 375px |
 | 2026-12-10 | e8eee84 | Top info bar now shows on mobile. Under `md` it is 34px tall with `text-xs`, 14px icons, a 20s loop and `gap-10`, and the LinkedIn icon is hidden. Desktop is unchanged (40px, 38s, `gap-16`). With reduced motion it shows one static set that scrolls sideways (scrollbar hidden). Tested at 375, 414 and 768px plus reduced motion; build passes |

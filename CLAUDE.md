@@ -14,7 +14,7 @@ It is a fully static site: Next.js 14 App Router with `output: 'export'`, styled
 ## Ground rules
 
 1. **Preserve existing functionality and design.** Do not restyle, restructure or remove pages, sections or components unless asked. Keep the brand colours, fonts, layout and motion as they are.
-2. **Never commit credentials or API keys.** The site needs none today. If a form service (Formspree or Web3Forms) is added later, use a public form ID only, and keep anything secret out of the repo. `.env*` is already gitignored.
+2. **Never commit credentials or API keys.** The site needs none today. The contact form uses Netlify Forms, which needs no key. `.env*` is already gitignored.
 3. **Never `git push` or deploy to Netlify without explicit approval from the owner.** Local commits are allowed only when asked. A push to `main` probably triggers a production deploy on Netlify, so treat every push as a deploy.
 4. **Update `PROJECT_STATUS.md`** after significant changes (new pages, content overhauls, dependency upgrades, deploy or config changes).
 5. Run `npm run build` before you call a change done. It type-checks and renders every page, so it catches most errors.
@@ -65,7 +65,7 @@ src/
     HeroSlider.tsx (client)  Home banner slider (3 slides, 6 s, pauses on hover)
     PageHero.tsx             Inner-page banner with breadcrumbs
     CTA.tsx                  Call-to-action band
-    ContactForm.tsx (client) Validates the fields, then opens a mailto: link (no backend)
+    ContactForm.tsx (client) Netlify Forms contact form: field validation (blur, live after an error, on submit), honeypot, POST to /__forms.html
     Counter.tsx (client)     Animated stat numbers
     Reveal.tsx (client)      Fade-in on scroll (IntersectionObserver)
     Brand.tsx                Logo, Icon map, PixelMarker, Eyebrow, Swoosh, PixelMosaic, CircuitLines,
@@ -140,4 +140,4 @@ scripts/get-images.mjs       Stock photo downloader
 - **Edit contact details**: `src/data/site.ts`. The phone number has three forms there: display, `tel:` href, and the JSON-LD format. The postal address (`site.address`, shown via `addressLine`) and the legal pages' Effective Date (`site.legalUpdated`) are also there.
 - **Add a service or industry page**: add the entry with `detail` and `hasDetail: true` in the data file, add its image(s) under `public/images/`, then run `npm run build`. Menus, footer and cards update automatically.
 - **Change slider text**: `src/components/HeroSlider.tsx`.
-- **Connect the contact form to a service**: `src/components/ContactForm.tsx`, at the `TODO` comment.
+- **Contact form (Netlify Forms)**: `public/__forms.html` is the hidden copy Netlify detects at deploy time. Its field names must match `src/components/ContactForm.tsx` exactly, so add or rename a field in both. The form POSTs url-encoded data to `/__forms.html`. That only works on Netlify: under `npm run dev` it returns 405 and the form shows its error message. Form detection must be enabled in the Netlify UI. Submissions and notification emails are under Site → Forms.
