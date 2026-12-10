@@ -2,7 +2,16 @@ import Link from 'next/link';
 import {
   Brain, Crown, Users, Server, Database, Leaf, Landmark, ShoppingBag, HeartPulse, PhoneCall, ShieldCheck, ShoppingCart, ScanSearch, Target, Lightbulb, Network, Gauge, Award, Globe2, PiggyBank, Workflow, TrendingUp, Rocket, Plug, Layers, Cloud, AudioLines, Bot, ClipboardList, UserMinus, CalendarClock, Shuffle, Zap, Satellite, BarChart3, Lock, Truck, SlidersHorizontal, type LucideIcon,
 } from 'lucide-react';
-import { site } from '@/data/site';
+import { site, mapsUrl } from '@/data/site';
+
+/** The full US address as a Google Maps link (new tab). Use this wherever the full address is shown. */
+export function AddressLink({ className = '', tabIndex, icon }: { className?: string; tabIndex?: number; icon?: React.ReactNode }) {
+  return (
+    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" tabIndex={tabIndex} className={className}>
+      {icon}{site.addressText}<span className="sr-only"> (opens Google Maps in a new tab)</span>
+    </a>
+  );
+}
 
 /** Spread onto every LinkedIn <a>: opens the company profile in a new tab. */
 export const linkedinLinkProps = {

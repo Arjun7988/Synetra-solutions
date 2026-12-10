@@ -3,12 +3,12 @@ import { Award, Lightbulb, Mail, MapPin, Users } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import CTA from '@/components/CTA';
 import Reveal from '@/components/Reveal';
-import { Eyebrow } from '@/components/Brand';
+import { AddressLink, Eyebrow } from '@/components/Brand';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Synetra Solutions partners with clients and job seekers to recruit the leaders of the future, from offices in Tampa, FL and Hyderabad, India.',
+  description: `${site.name} partners with clients and job seekers to recruit the leaders of the future, from offices in ${site.address.city}, ${site.address.state} and ${site.indiaOffice}.`,
 };
 
 const highlights = [
@@ -18,8 +18,8 @@ const highlights = [
 ];
 
 const offices = [
-  { label: 'US Office', place: site.locations[0] },
-  { label: 'India Office', place: site.locations[1] },
+  { label: 'US Office', place: <AddressLink className="hover:text-synetra-blue" /> },
+  { label: 'India Office', place: site.indiaOffice },
 ];
 
 const mail = <a href={`mailto:${site.email}`} className="font-medium text-synetra-blue hover:underline">{site.email}</a>;

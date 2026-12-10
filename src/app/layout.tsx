@@ -10,6 +10,15 @@ const orgSchema = {
   name: site.name,
   email: site.email,
   telephone: site.phoneSchema,
+  sameAs: [site.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.line1,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: site.addressCountryCode,
+  },
 };
 
 export const metadata: Metadata = {

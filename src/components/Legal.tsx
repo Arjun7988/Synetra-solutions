@@ -1,13 +1,13 @@
-import { site, addressLine } from '@/data/site';
+import { site } from '@/data/site';
+import { AddressLink } from './Brand';
 
 /* Shared building blocks for the Privacy Policy and Terms of Service pages. */
 
-export function LegalBody({ children, effectiveDate = true }: { children: React.ReactNode; effectiveDate?: boolean }) {
+export function LegalBody({ children }: { children: React.ReactNode }) {
   return (
     <section className="bg-white">
-      {/* First child never adds top margin, so the column starts at the same height with or without the date line */}
+      {/* The first child never adds top margin, so the column always starts at the same height */}
       <div className="mx-auto max-w-3xl px-5 py-16 text-[16px] leading-relaxed text-synetra-slate sm:px-8 [&>*:first-child]:mt-0">
-        {effectiveDate && <p className="text-sm text-synetra-slate/80">Effective Date: {site.legalUpdated}</p>}
         {children}
       </div>
     </section>
@@ -48,7 +48,7 @@ export function LegalContact() {
   return (
     <address className="mt-6 rounded-xl border border-synetra-line bg-synetra-mist p-6 not-italic sm:p-8">
       <p className="font-display text-lg font-semibold text-synetra-navy">{site.name}</p>
-      <p className="mt-2">{addressLine}</p>
+      <p className="mt-2"><AddressLink className={linkClass} /></p>
       <p className="mt-1"><PhoneLink /></p>
       <p className="mt-1"><EmailLink /></p>
     </address>

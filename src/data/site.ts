@@ -6,14 +6,17 @@ export const site = {
   phone: '+1 (346) 769-3872',
   phoneHref: 'tel:+13467693872',
   phoneSchema: '+1-346-769-3872', // E.164-style format for JSON-LD
-  locations: ['Tampa, FL, USA', 'Hyderabad, India'],
+  // US office (full postal address). Shown everywhere as addressText, linked to mapsUrl.
   address: { line1: '7320 East Fletcher', city: 'Tampa', state: 'FL', zip: '33637', country: 'USA' },
-  legalUpdated: 'December 10, 2026', // Effective Date on the Privacy Policy and Terms of Service pages
+  addressText: '7320 East Fletcher, Tampa, FL 33637 (USA)',
+  addressCountryCode: 'US', // ISO code for JSON-LD
+  // India office (city only)
+  indiaOffice: 'Hyderabad, India',
   linkedin: 'https://www.linkedin.com/in/synetra-solutions-921639455/',
 };
 
-/** One-line postal address, e.g. "7320 East Fletcher, Tampa, FL 33637". */
-export const addressLine = `${site.address.line1}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
+/** Google Maps search link for the US address (opens in a new tab wherever it's used). */
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${[site.address.line1, site.address.city, site.address.state, site.address.zip].join(' ').replace(/ /g, '+')}`;
 
 export const stats = [
   // TODO: client — replace with real numbers

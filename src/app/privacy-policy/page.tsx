@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
         <LegalHeading>Changes to This Policy</LegalHeading>
         <LegalList
           items={[
-            'We may update this Privacy Policy from time to time. When we do, we will revise the "Effective Date" at the top of this page.',
+            'We may update this Privacy Policy from time to time. Any changes will be posted on this page.',
             'We encourage you to review this page periodically for any changes.',
           ]}
         />

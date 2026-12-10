@@ -15,7 +15,7 @@ export default function TermsOfServicePage() {
   return (
     <>
       <PageHero title="Terms of Service" crumbs={[{ label: 'Terms of Service' }]} />
-      <LegalBody effectiveDate={false}>
+      <LegalBody>
         <LegalHeading>1. Use of Website and Services</LegalHeading>
         <P>By accessing or using this website, you agree to:</P>
         <LegalList

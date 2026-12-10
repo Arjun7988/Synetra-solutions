@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
-import { Logo, linkedinLinkProps } from '@/components/Brand';
+import { AddressLink, Logo, linkedinLinkProps } from '@/components/Brand';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -29,9 +29,8 @@ export default function ContactPage() {
             <ul className="mt-10 space-y-6 text-[15px] text-synetra-slate">
               <li className={row}><Phone className={ico} /><a href={site.phoneHref} className="hover:text-synetra-blue">{site.phone}</a></li>
               <li className={row}><Mail className={ico} /><a href={`mailto:${site.email}`} className="hover:text-synetra-blue">{site.email}</a></li>
-              {site.locations.map((l, i) => (
-                <li key={l} className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">{['USA Office', 'India Office'][i]}:</span> {l}</span></li>
-              ))}
+              <li className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">USA Office:</span> <AddressLink className="hover:text-synetra-blue" /></span></li>
+              <li className={row}><MapPin className={ico} /><span><span className="font-semibold text-synetra-navy">India Office:</span> {site.indiaOffice}</span></li>
               <li className={row}><Linkedin className={ico} /><a {...linkedinLinkProps} className="hover:text-synetra-blue">Follow us on LinkedIn</a></li>
             </ul>
             <span aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 grid grid-cols-3 gap-2.5 opacity-10">

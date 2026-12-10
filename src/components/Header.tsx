@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
-import { Logo, linkedinLinkProps } from './Brand';
+import { AddressLink, Logo, linkedinLinkProps } from './Brand';
 import { services, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
@@ -75,7 +75,8 @@ export default function Header() {
                     <div key={rep} className="marquee-set flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16" aria-hidden={rep === 1 || undefined}>
                       <a href={site.phoneHref} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2"><Phone className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.phone}</a>
                       <a href={`mailto:${site.email}`} tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2"><Mail className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.email}</a>
-                      <span className="flex items-center gap-1.5 whitespace-nowrap md:gap-2"><MapPin className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.locations.join(' · ')}</span>
+                      <AddressLink tabIndex={half || rep ? -1 : undefined} className="flex items-center gap-1.5 whitespace-nowrap hover:text-synetra-blue md:gap-2" icon={<MapPin className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />} />
+                      <span className="flex items-center gap-1.5 whitespace-nowrap md:gap-2"><MapPin className="h-3.5 w-3.5 text-synetra-blue md:h-4 md:w-4" />{site.indiaOffice}</span>
                       {/* TODO: replace with official E-Verify logo file once DHS approves the license */}
                       <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#15803D]/20 bg-[#15803D]/10 px-2.5 py-0.5 text-[12px] font-semibold text-[#15803D]"><ShieldCheck className="h-3.5 w-3.5" />E-Verified Employer · USA</span>
                     </div>
@@ -140,6 +141,8 @@ export default function Header() {
         </nav>
         <div className="flex items-center justify-between gap-4 border-t border-synetra-line bg-synetra-mist px-5 py-4 text-sm text-synetra-navy">
           <div className="min-w-0 space-y-2">
+            <AddressLink className="flex items-start gap-2 hover:text-synetra-blue" icon={<MapPin className="mt-0.5 h-4 w-4 shrink-0 text-synetra-blue" />} />
+            <p className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-synetra-blue" />{site.indiaOffice}</p>
             <a href={site.phoneHref} className="flex items-center gap-2 whitespace-nowrap hover:text-synetra-blue"><Phone className="h-4 w-4 shrink-0 text-synetra-blue" />{site.phone}</a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-synetra-blue"><Mail className="h-4 w-4 shrink-0 text-synetra-blue" /><span className="truncate">{site.email}</span></a>
           </div>

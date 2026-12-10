@@ -61,7 +61,7 @@ src/
     not-found.tsx            404
   components/
     Header.tsx  (client)     Top info marquee, sticky header, desktop dropdowns, mobile drawer
-    Footer.tsx               Links generated from the data files
+    Footer.tsx               4 equal columns (Services | Industries | Quick Links | Contact Us), then the bottom bar
     HeroSlider.tsx (client)  Home banner slider (3 slides, 6 s, pauses on hover)
     PageHero.tsx             Inner-page banner with breadcrumbs
     CTA.tsx                  Call-to-action band
@@ -69,12 +69,13 @@ src/
     Counter.tsx (client)     Animated stat numbers
     Reveal.tsx (client)      Fade-in on scroll (IntersectionObserver)
     Brand.tsx                Logo, Icon map, PixelMarker, Eyebrow, Swoosh, PixelMosaic, CircuitLines,
-                             linkedinLinkProps (spread onto every LinkedIn link: URL, new tab, rel, aria-label)
+                             linkedinLinkProps (spread onto every LinkedIn link: URL, new tab, rel, aria-label),
+                             AddressLink (the full US address as a Google Maps link, new tab; use it wherever the address appears)
     ServiceSections.tsx      Renderer for custom section layouts (shared by services and industries)
     ServiceHighlight.tsx     "Signature" section for standard service pages
     Legal.tsx                Layout pieces for the legal pages (body column, headings, lists, contact card)
   data/                      ALL site content lives here
-    site.ts                  Name, email, phone, locations, LinkedIn, stats, capabilities, process steps
+    site.ts                  Name, email, phone, address/addressText/indiaOffice, mapsUrl, LinkedIn, stats, capabilities, process steps
     services.ts              6 services + types + serviceHref / serviceImage helpers
     industries.ts            5 industries + types + industryHref helper
 public/
@@ -137,7 +138,7 @@ scripts/get-images.mjs       Stock photo downloader
 
 ## Common tasks
 
-- **Edit contact details**: `src/data/site.ts`. The phone number has three forms there: display, `tel:` href, and the JSON-LD format. The postal address (`site.address`, shown via `addressLine`) and the legal pages' Effective Date (`site.legalUpdated`) are also there.
+- **Edit contact details**: `src/data/site.ts` only; never hard-code them in components. The phone number has three forms there: display, `tel:` href, and the JSON-LD format. The US address is `site.address` (parts, used by JSON-LD and `mapsUrl`) plus `site.addressText` (the display line). Keep the two in sync. The India office is `site.indiaOffice`.
 - **Add a service or industry page**: add the entry with `detail` and `hasDetail: true` in the data file, add its image(s) under `public/images/`, then run `npm run build`. Menus, footer and cards update automatically.
 - **Change slider text**: `src/components/HeroSlider.tsx`.
 - **Contact form (Netlify Forms)**: `public/__forms.html` is the hidden copy Netlify detects at deploy time. Its field names must match `src/components/ContactForm.tsx` exactly, so add or rename a field in both. The form POSTs url-encoded data to `/__forms.html`. That only works on Netlify: under `npm run dev` it returns 405 and the form shows its error message. Form detection must be enabled in the Netlify UI. Submissions and notification emails are under Site → Forms.

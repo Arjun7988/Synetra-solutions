@@ -35,7 +35,7 @@ The static Next.js 14 marketing site is complete for 7 core pages, with detail p
 | `/terms-of-service/` | Done. Client-supplied text (includes SMS terms), linked in the footer bottom bar |
 | 404 | Done |
 
-Site-wide features: sticky header with dropdowns, mobile drawer, top info-bar marquee on all screen sizes (phone, email, locations, E-Verify badge) with a LinkedIn icon fixed at the right end, LinkedIn links in the footer, mobile drawer and Contact page, footer, Organization JSON-LD, per-page metadata, reveal-on-scroll animations, reduced-motion support, skip link.
+Site-wide features: sticky header with dropdowns, mobile drawer (with address, phone, email and LinkedIn), top info-bar marquee on all screen sizes (phone, email, full US address, Hyderabad, E-Verify badge) with a LinkedIn icon fixed at the right end, 4-column footer, Organization JSON-LD with PostalAddress, per-page metadata, reveal-on-scroll animations, reduced-motion support, skip link. The full US address appears everywhere as the same Google Maps link.
 
 ## Open items
 
@@ -56,6 +56,7 @@ Site-wide features: sticky header with dropdowns, mobile drawer, top info-bar ma
 
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-10 | (uncommitted) | Address and email from `site.ts` everywhere (`addressText`, `indiaOffice`, `mapsUrl`; `locations`, `addressLine` and `legalUpdated` removed). The full address is a Google Maps link (new tab) in the top bar, drawer, footer, Contact, About and legal contact cards. JSON-LD gets a PostalAddress (`US`) and `sameAs` LinkedIn. Privacy Policy: Effective Date removed and the first "Changes" bullet replaced. Footer: logo and description removed; 4 equal columns (lg), 2×2 (sm), 1 column (mobile); Quick Links include the legal pages. Tested at 1280, 768 and 375px; build passes |
 | 2026-12-10 | 84400c2 | Contact form rebuilt on Netlify Forms: `public/__forms.html` detection form; validation for name, email, phone (auto-formats 10 digits), company, service (+ Other), message (20–1000 chars, live counter) and privacy consent; on-blur and live re-validation, red/green borders, aria-invalid/aria-describedby, focus moves to the first invalid field; honeypot; sending spinner with double-submit guard; success and error states. `?service=` pre-select kept. Every rule tested in dev (submission mocked) at 1280 and 375px; build passes |
 | 2026-12-10 | bfcc2d9 | Real LinkedIn URL in `site.linkedin`. All LinkedIn links use `linkedinLinkProps` (`Brand.tsx`): new tab, `noopener noreferrer`, aria-label "Synetra Solutions on LinkedIn". Top bar icon shows on mobile (26px circle, 14px glyph) fixed at the right, with the marquee fading out before it. Icon added to the mobile drawer (with phone and email). Footer icon moved under the contact details. Effective Date removed from Terms of Service (still on Privacy Policy). Tested at 375px; build passes |
 | 2026-12-10 | a8001ba | Added Privacy Policy and Terms of Service pages (shared `components/Legal.tsx`). Added `site.address`, `site.legalUpdated` and `addressLine` to `site.ts`. Footer bottom bar now has the legal links (centred and stacked below `lg`). There is no sitemap in the project. Build passes (19 pages), tested at 1280 and 375px |
