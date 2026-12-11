@@ -23,7 +23,7 @@ export default function ServiceHighlight({ h }: { h: Highlight }) {
   );
 }
 
-/* Staffing: side-by-side engagement models, middle one featured */
+/* Engagement models: side by side, middle one featured */
 function Models({ h }: { h: Highlight }) {
   return (
     <div className="grid gap-5 md:grid-cols-3">
@@ -48,7 +48,7 @@ function Models({ h }: { h: Highlight }) {
   );
 }
 
-/* Executive search: vertical timeline with week markers */
+/* Roadmap: vertical timeline with week markers */
 function Roadmap({ h }: { h: Highlight }) {
   return (
     <ol className="relative ml-5 border-l-2 border-dashed border-synetra-line pl-8 sm:pl-10">

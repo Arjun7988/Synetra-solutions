@@ -1,7 +1,19 @@
+/**
+ * SMS-compliance (A2P 10DLC) switches. Set a flag to true to bring that content back.
+ * Every text change made for 10DLC is logged, with the original text, in CHANGES-10DLC.md.
+ */
+export const flags = {
+  showStaffing: false,         // Staffing Solutions service
+  showExecutiveSearch: false,  // Executive Search service (recruitment)
+  showPrivacyConsentBox: false,// old privacy consent checkbox on the contact form
+  showSkilledTalentCard: false,// "Skilled Talent" box under the home banner
+};
+
 export const site = {
   name: 'Synetra Solutions',
   short: 'Synetra',
-  tagline: 'IT consulting, cloud, AI and technology talent.',
+  // 10DLC-ORIGINAL: tagline: 'IT consulting, cloud, AI and technology talent.',
+  tagline: 'IT consulting, cloud, AI and data solutions.',
   email: 'info@synetras.com',
   // Phone: show it with the PhoneLink component (Brand.tsx), never as raw text.
   phone: '775-796-3872',
@@ -24,13 +36,15 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${[site.
 export const stats = [
   // TODO: client — replace with real numbers
   { value: '10+', label: 'Years of combined IT leadership' },
-  { value: '250+', label: 'Technology professionals placed' },
+  // 10DLC-ORIGINAL: { value: '250+', label: 'Technology professionals placed' },
+  { value: '250+', label: 'Technology projects delivered' },
   { value: '3', label: 'Core industries served' },
 ];
 
 export const capabilities = [
   'AI Strategy', 'AI Agents', 'Cloud Migration', 'AWS & Azure', 'DevOps', 'System Integration',
-  'Cloud Security', 'Data Governance', 'BI & Analytics', 'Executive Search', 'Contract Staffing',
+  // 10DLC-ORIGINAL: 'Cloud Security', 'Data Governance', 'BI & Analytics', 'Executive Search', 'Contract Staffing',
+  'Cloud Security', 'Data Governance', 'BI & Analytics', 'IT Strategy', 'Dedicated Project Teams',
   'ESG Data', 'Geospatial Analytics', 'Managed Delivery',
 ];
 

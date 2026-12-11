@@ -5,7 +5,8 @@ import { phoneLinkProps } from './Brand';
 
 export default function CTA({
   title = 'Ready to start your next technology project?',
-  text = 'Talk to a Synetra consultant about your goals. We will recommend the right mix of technology and talent.',
+  // 10DLC-ORIGINAL: text = 'Talk to a Synetra consultant about your goals. We will recommend the right mix of technology and talent.',
+  text = 'Talk to a Synetra consultant about your goals. We will recommend the right mix of technology and expertise.',
 }: { title?: string; text?: string }) {
   return (
     <section className="relative overflow-hidden border-t border-synetra-line bg-gradient-to-r from-synetra-mist via-white to-synetra-mist">

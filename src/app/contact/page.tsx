@@ -3,11 +3,13 @@ import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { AddressLink, Logo, PhoneLink, linkedinLinkProps } from '@/components/Brand';
-import { site } from '@/data/site';
+import { flags, site } from '@/data/site';
+import { visibleServices } from '@/data/services';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Talk to a Synetra consultant about AI, cloud, data, IT projects or technology talent.',
+  // 10DLC-ORIGINAL: description: 'Talk to a Synetra consultant about AI, cloud, data, IT projects or technology talent.',
+  description: 'Talk to a Synetra consultant about AI, cloud, data or IT projects.',
 };
 
 export default function ContactPage() {
@@ -37,7 +39,7 @@ export default function ContactPage() {
               {[1, 1, 0, 1, 1, 1, 0, 1, 0].map((v, i) => <span key={i} className={`h-8 w-8 rounded-[6px] ${v ? 'bg-synetra-sky' : ''}`} />)}
             </span>
           </aside>
-          <ContactForm />
+          <ContactForm services={visibleServices.map((s) => ({ value: s.slug, label: s.title }))} showConsentBox={flags.showPrivacyConsentBox} />
         </div>
       </section>
     </>

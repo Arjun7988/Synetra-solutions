@@ -60,12 +60,13 @@ src/
     privacy-policy/  terms-of-service/  Legal pages (client-supplied text: keep it word for word)
     not-found.tsx            404
   components/
-    Header.tsx  (client)     Top info marquee, sticky header, desktop dropdowns, mobile drawer
+    Header.tsx  (client)     Top info marquee, sticky header, desktop dropdowns, mobile drawer (menu links come as props from layout.tsx)
     Footer.tsx               4 equal columns (Services | Industries | Quick Links | Contact Us), then the bottom bar
-    HeroSlider.tsx (client)  Home banner slider (3 slides, 6 s, pauses on hover)
+    HeroSlider.tsx (client)  Home banner slider (slides prop from src/data/slides.ts, 6 s, pauses on hover)
     PageHero.tsx             Inner-page banner with breadcrumbs
     CTA.tsx                  Call-to-action band
-    ContactForm.tsx (client) Netlify Forms contact form: field validation (blur, live after an error, on submit), honeypot, POST to /__forms.html
+    ContactForm.tsx (client) Netlify Forms contact form: field validation (blur, live after an error, on submit), honeypot, SMS disclosure,
+                             success modal, POST to /__forms.html. Props: services (dropdown options), showConsentBox
     Counter.tsx (client)     Animated stat numbers
     Reveal.tsx (client)      Fade-in on scroll (IntersectionObserver)
     Brand.tsx                Logo, Icon map, PixelMarker, Eyebrow, Swoosh, PixelMosaic, CircuitLines,
@@ -76,8 +77,9 @@ src/
     ServiceHighlight.tsx     "Signature" section for standard service pages
     Legal.tsx                Layout pieces for the legal pages (body column, headings, lists, contact card)
   data/                      ALL site content lives here
-    site.ts                  Name, email, phone, address/addressText/indiaOffice, mapsUrl, LinkedIn, stats, capabilities, process steps
-    services.ts              6 services + types + serviceHref / serviceImage helpers
+    site.ts                  flags (10DLC show/hide switches), name, email, phone, address/addressText/indiaOffice, mapsUrl, LinkedIn, stats, capabilities, process steps
+    services.ts              6 services (2 hidden) + types + visibleServices / findVisibleService / serviceHref / serviceImage helpers
+    slides.ts                Home slider slides (allSlides, visibleSlides)
     industries.ts            5 industries + types + industryHref helper
 public/
   brand/                     Logo PNGs (colour, white, on-white, icon)
@@ -141,5 +143,6 @@ scripts/get-images.mjs       Stock photo downloader
 
 - **Edit contact details**: `src/data/site.ts` only; never hard-code them in components. The phone is `phone` (775-796-3872), `phoneVanity` (775-SYNETRA), `phoneDisplay`, `phoneHref` (tel:) and `phoneSchema` (JSON-LD). Always render it with `PhoneLink` from `Brand.tsx` (variants `stack`, `inline`, `short`), or spread `phoneLinkProps` for custom links such as the CTA button. The US address is `site.address` (parts, used by JSON-LD and `mapsUrl`) plus `site.addressText` (the display line). Keep the two in sync. The India office is `site.indiaOffice`.
 - **Add a service or industry page**: add the entry with `detail` and `hasDetail: true` in the data file, add its image(s) under `public/images/`, then run `npm run build`. Menus, footer and cards update automatically.
-- **Change slider text**: `src/components/HeroSlider.tsx`.
+- **Change slider text**: `src/data/slides.ts`.
+- **SMS compliance (A2P 10DLC)**: `flags` in `src/data/site.ts` hide Staffing Solutions, Executive Search, the staffing slide, the Skilled Talent card and the contact consent checkbox. Render services through `visibleServices` / `findVisibleService`, never the raw `services` list. Client components get only visible data as props, so hidden text stays out of the JS bundles. Don't reintroduce recruiting or staffing wording (staffing, recruit, hiring, talent, jobs, careers, candidates, placement, workforce, resume, leads) in visible content. Every change and its original text is logged in `CHANGES-10DLC.md`; originals are also in `10DLC-ORIGINAL` comments. Opening a hidden service URL under `npm run dev` gives a 500 (export mode); production simply has no page.
 - **Contact form (Netlify Forms)**: `public/__forms.html` is the hidden copy Netlify detects at deploy time. Its field names must match `src/components/ContactForm.tsx` exactly, so add or rename a field in both. The form POSTs url-encoded data to `/__forms.html`. That only works on Netlify: under `npm run dev` it returns 405 and the form shows its error message. Form detection must be enabled in the Netlify UI. Submissions and notification emails are under Site → Forms.

@@ -50,13 +50,16 @@ export default function PrivacyPolicyPage() {
         />
 
         <P className="mt-8 font-semibold text-synetra-navy">Important:</P>
+        {/* 10DLC-ORIGINAL: Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties. */}
         <P className="mt-2">
-          Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+          Mobile information will not be shared with third parties/affiliates for marketing/promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
         </P>
 
         <LegalHeading>Your Choices and Opting Out</LegalHeading>
         <LegalList
           items={[
+            // 10DLC: new first bullet (added; nothing removed)
+            'If you wish to be removed from receiving future communications, you can opt out by texting STOP or QUIT.',
             'You may opt out of receiving communications from us at any time.',
             'To stop receiving text messages, reply STOP or QUIT to any message.',
             <>For other communications, email us at <EmailLink /> or use the contact form on our website to update your preferences or request removal from our database.</>,

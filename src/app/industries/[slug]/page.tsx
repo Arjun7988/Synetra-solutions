@@ -8,7 +8,7 @@ import Reveal from '@/components/Reveal';
 import { ServiceSections } from '@/components/ServiceSections';
 import { Eyebrow, Icon, PixelMosaic } from '@/components/Brand';
 import { industries } from '@/data/industries';
-import { services, serviceHref } from '@/data/services';
+import { findVisibleService, serviceHref, type Service } from '@/data/services';
 
 export function generateStaticParams() {
   return industries.filter((i) => i.detail).map((i) => ({ slug: i.slug }));
@@ -24,7 +24,10 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
   if (!ind || !ind.detail) notFound();
   const d = ind.detail;
   const overviewImage = ind.detailImage ?? ind.image;
-  const svc = (slug: string) => services.find((s) => s.slug === slug)!;
+  // Only visible services are shown or linked (hidden ones, see flags in site.ts, are skipped).
+  const svc = (slug: string) => findVisibleService(slug);
+  const help = d.sections ? [] : d.help.filter((h) => svc(h.service));
+  const related = d.services.map(svc).filter((s): s is Service => !!s);
 
   return (
     <>
@@ -75,8 +78,8 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
             <p className="mt-5 text-lg text-synetra-slate">Each answer draws on one of our service lines, so you work with one partner and one team.</p>
           </Reveal>
           <div className="space-y-4">
-            {d.help.map((h, i) => {
-              const s = svc(h.service);
+            {help.map((h, i) => {
+              const s = svc(h.service)!;
               return (
                 <Reveal key={h.title} delay={i * 70}>
                   <Link href={serviceHref(s)} className="card group flex gap-6 p-7">
@@ -100,11 +103,10 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
       <section className="pb-4">
         <div className="container-site">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-synetra-slate">Relevant services</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {d.services.map((slug) => {
-              const s = svc(slug);
+          <div className={`mt-5 grid gap-4 sm:grid-cols-2 ${related.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+            {related.map((s) => {
               return (
-                <Link key={slug} href={serviceHref(s)} className="card group flex items-center justify-between gap-3 p-5">
+                <Link key={s.slug} href={serviceHref(s)} className="card group flex items-center justify-between gap-3 p-5">
                   <span className="flex items-center gap-3"><span className="text-synetra-blue"><Icon name={s.icon} className="h-5 w-5" /></span><span className="font-display font-semibold text-synetra-navy">{s.title}</span></span>
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-synetra-slate group-hover:text-synetra-blue" />
                 </Link>

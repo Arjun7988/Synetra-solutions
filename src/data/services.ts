@@ -1,3 +1,5 @@
+import { flags } from './site';
+
 export type Service = {
   slug: string;
   title: string;
@@ -7,6 +9,8 @@ export type Service = {
   offerings: string[];
   hasDetail?: boolean;
   detail?: ServiceDetail;
+  /** Hidden everywhere (menus, lists, form, no page generated) while true. Content is kept. See `flags` in site.ts. */
+  hidden?: boolean;
 };
 
 /** A signature section that makes each service page different. */
@@ -186,6 +190,7 @@ export const services: Service[] = [
   {
     slug: 'staffing-solutions',
     title: 'Staffing Solutions',
+    hidden: !flags.showStaffing, // 10DLC: hidden, content kept
     icon: 'users',
     summary: 'Skilled IT professionals when you need them, on contract, contract-to-hire or permanent terms.',
     offerings: ['Technical recruitment', 'Contract & contract-to-hire', 'Direct hire', 'Skill assessment & screening'],
@@ -247,6 +252,7 @@ export const services: Service[] = [
   {
     slug: 'executive-search',
     title: 'Executive Search',
+    hidden: !flags.showExecutiveSearch, // 10DLC: hidden, content kept
     icon: 'crown',
     summary: 'Confidential searches for the technology leaders who will set your direction.',
     offerings: ['CIO, CTO & CDO searches', 'Senior engineering leadership', 'Leadership assessment', 'Succession planning'],
@@ -358,4 +364,11 @@ export const services: Service[] = [
 
 export const serviceImage = (s: Service) => s.image ?? `/images/service-${s.slug}.jpg`;
 
-export const serviceHref = (s: Service) => (s.hasDetail ? `/services/${s.slug}/` : `/services/#${s.slug}`);
+/** Services shown on the site. Use this everywhere services are listed, linked or offered (never `services` directly). */
+export const visibleServices = services.filter((s) => !s.hidden);
+
+/** Look up a service by slug, but only if it's visible. */
+export const findVisibleService = (slug: string) => visibleServices.find((s) => s.slug === slug);
+
+/** Hidden services link to the services overview, so no link ever points at a page that isn't built. */
+export const serviceHref = (s: Service) => (s.hidden ? '/services/' : s.hasDetail ? `/services/${s.slug}/` : `/services/#${s.slug}`);

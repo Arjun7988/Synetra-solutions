@@ -5,11 +5,12 @@ import PageHero from '@/components/PageHero';
 import CTA from '@/components/CTA';
 import Reveal from '@/components/Reveal';
 import { Eyebrow, Icon, PixelBullet, PixelMosaic } from '@/components/Brand';
-import { services, serviceImage } from '@/data/services';
+import { visibleServices, serviceImage } from '@/data/services';
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'AI, cloud and infrastructure projects, data management, IT staffing and executive search from Synetra Solutions.',
+  // 10DLC-ORIGINAL: description: 'AI, cloud and infrastructure projects, data management, IT staffing and executive search from Synetra Solutions.',
+  description: 'AI, cloud and infrastructure projects, data management and environmental data science from Synetra Solutions.',
 };
 
 const ART: (0 | 1 | 2 | 3)[][][] = [
@@ -21,19 +22,24 @@ const ART: (0 | 1 | 2 | 3)[][][] = [
   [[0, 0, 3, 3], [0, 2, 3, 0], [1, 2, 0, 0], [1, 0, 0, 0]],
 ];
 
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const countWord = NUMBER_WORDS[visibleServices.length] ?? String(visibleServices.length);
+
 export default function ServicesPage() {
   return (
     <>
       <PageHero
         eyebrow="Our services"
-        title={<>Everything you need to plan, build and staff technology.</>}
-        text="Six connected service lines, one accountable partner. Engage us for a single expert, a delivery team or a complete programme."
+        // 10DLC-ORIGINAL title: Everything you need to plan, build and staff technology.
+        // 10DLC-ORIGINAL text: Six connected service lines, one accountable partner. Engage us for a single expert, a delivery team or a complete programme.
+        title={<>Everything you need to plan, build and run technology.</>}
+        text={`${countWord} connected service lines, one accountable partner. Engage us for a single expert, a delivery team or a complete programme.`}
         crumbs={[{ label: 'Services' }]}
       />
 
       <section className="pb-8 pt-20 sm:pt-28">
         <div className="container-site space-y-8">
-          {services.map((s, i) => (
+          {visibleServices.map((s, i) => (
             <Reveal key={s.slug}>
               <article id={s.slug} className="card scroll-mt-28 grid items-center gap-10 overflow-hidden p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr]">
                 <div className={i % 2 ? 'lg:order-2' : ''}>

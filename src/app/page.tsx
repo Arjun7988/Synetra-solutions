@@ -5,19 +5,24 @@ import Counter from '@/components/Counter';
 import CTA from '@/components/CTA';
 import Reveal from '@/components/Reveal';
 import { Eyebrow, Icon } from '@/components/Brand';
-import { services, serviceHref } from '@/data/services';
+import { visibleServices, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
-import { stats, steps } from '@/data/site';
+import { flags, stats, steps } from '@/data/site';
+import { visibleSlides } from '@/data/slides';
 
-const features = [
+const allFeatures = [
   { icon: ShieldCheck, title: 'Expert Team', text: 'Experienced IT consultants you can trust.' },
-  { icon: Users, title: 'Skilled Talent', text: 'Qualified IT professionals, ready to start.' },
+  { icon: Users, title: 'Skilled Talent', text: 'Qualified IT professionals, ready to start.', hidden: !flags.showSkilledTalentCard }, // 10DLC: card hidden, text kept
   { icon: Clock, title: 'On-Time Delivery', text: 'Clear plans and regular updates.' },
 ];
+const features = allFeatures.filter((f) => !f.hidden);
+// Equal columns for however many boxes are visible; 2 boxes sit centred at a comfortable width.
+const featureGrid = features.length === 2 ? 'mx-auto max-w-4xl md:grid-cols-2' : 'md:grid-cols-3';
 
 const why = [
   { icon: Award, title: 'Experienced', text: 'Our team has years of real IT experience.' },
-  { icon: Users, title: 'One partner', text: 'Technology and staffing from one team.' },
+  // 10DLC-ORIGINAL: { icon: Users, title: 'One partner', text: 'Technology and staffing from one team.' },
+  { icon: Users, title: 'One partner', text: 'Technology and delivery from one team.' },
   { icon: ShieldCheck, title: 'Secure', text: 'Security is part of everything we do.' },
   { icon: Headphones, title: 'Supportive', text: 'We stay with you after the project ends.' },
 ];
@@ -25,11 +30,11 @@ const why = [
 export default function Home() {
   return (
     <>
-      <HeroSlider />
+      <HeroSlider slides={visibleSlides} />
 
       {/* Feature boxes overlapping the slider */}
       <section className="relative z-20 -mt-14">
-        <div className="container-site grid gap-5 md:grid-cols-3">
+        <div className={`container-site grid gap-5 ${featureGrid}`}>
           {features.map((f, i) => (
             <Reveal key={f.title} delay={i * 80} className="flex gap-5 rounded-xl bg-white p-7 shadow-[0_20px_45px_-20px_rgba(4,34,87,.35)]">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-synetra-mist text-synetra-blue"><f.icon className="h-7 w-7" strokeWidth={1.7} /></span>
@@ -56,11 +61,13 @@ export default function Home() {
           <Reveal delay={100}>
             <Eyebrow>About Us</Eyebrow>
             <h2 className="section-title">Your trusted IT partner</h2>
+            {/* 10DLC-ORIGINAL: Synetra Solutions is an IT consulting company. We help businesses with AI, cloud, data and IT staffing, so they can focus on what they do best. */}
             <p className="mt-5 text-lg leading-relaxed text-synetra-slate">
-              Synetra Solutions is an IT consulting company. We help businesses with AI, cloud, data and IT staffing, so they can focus on what they do best.
+              Synetra Solutions is an IT consulting company. We help businesses with AI, cloud, data and IT projects, so they can focus on what they do best.
             </p>
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-              {['AI solutions', 'Cloud services', 'Data management', 'IT staffing'].map((t) => (
+              {/* 10DLC-ORIGINAL: ['AI solutions', 'Cloud services', 'Data management', 'IT staffing'] */}
+              {['AI solutions', 'Cloud services', 'Data management', 'IT project delivery'].map((t) => (
                 <li key={t} className="flex items-center gap-3 font-medium text-synetra-navy"><CheckCircle2 className="h-5 w-5 shrink-0 text-synetra-sky" />{t}</li>
               ))}
             </ul>
@@ -78,7 +85,7 @@ export default function Home() {
             <p className="mt-4 text-lg text-synetra-slate">Simple, practical IT services for growing businesses.</p>
           </Reveal>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
+            {visibleServices.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 80}>
                 <Link href={serviceHref(s)} className="card group flex h-full flex-col overflow-hidden p-8">
                   <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-synetra-blue transition-transform duration-300 group-hover:scale-x-100" />

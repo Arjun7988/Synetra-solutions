@@ -2,35 +2,13 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { Slide } from '@/data/slides';
 
-const SLIDES = [
-  {
-    image: '/images/banner-1.jpg',
-    tag: 'IT Consulting',
-    title: 'Simple, reliable IT solutions for your business',
-    text: 'We help companies use technology to work better and grow faster.',
-    primary: { label: 'Our Services', href: '/services/' },
-  },
-  {
-    image: '/images/banner-2.jpg',
-    tag: 'IT Staffing',
-    title: 'The right IT people, when you need them',
-    text: 'Skilled professionals for contract and full-time roles.',
-    primary: { label: 'Staffing Solutions', href: '/services/staffing-solutions/' },
-  },
-  {
-    image: '/images/banner-3.jpg',
-    tag: 'Cloud & Data',
-    title: 'Secure cloud and data solutions',
-    text: 'We move, manage and protect your systems and data.',
-    primary: { label: 'Project Solutions', href: '/services/project-solutions/' },
-  },
-];
-
-export default function HeroSlider() {
+/** slides: the visible slides, passed in by the Home page (hidden ones never reach the browser). */
+export default function HeroSlider({ slides: SLIDES }: { slides: Slide[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const go = useCallback((n: number) => setI((n + SLIDES.length) % SLIDES.length), []);
+  const go = useCallback((n: number) => setI((n + SLIDES.length) % SLIDES.length), [SLIDES.length]);
 
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

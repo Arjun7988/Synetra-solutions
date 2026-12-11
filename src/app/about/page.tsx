@@ -8,7 +8,8 @@ import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: `${site.name} partners with clients and job seekers to recruit the leaders of the future, from offices in ${site.address.city}, ${site.address.state} and ${site.indiaOffice}.`,
+  // 10DLC-ORIGINAL: description: `${site.name} partners with clients and job seekers to recruit the leaders of the future, from offices in ${site.address.city}, ${site.address.state} and ${site.indiaOffice}.`,
+  description: `${site.name} partners with businesses to deliver practical IT solutions, from offices in ${site.address.city}, ${site.address.state} and ${site.indiaOffice}.`,
 };
 
 const highlights = [
@@ -27,18 +28,22 @@ const mail = <a href={`mailto:${site.email}`} className="font-medium text-synetr
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="Redefining Workforce Solutions" crumbs={[{ label: 'About Us' }]} />
+      {/* 10DLC-ORIGINAL title: Redefining Workforce Solutions */}
+      <PageHero eyebrow="About Us" title="Redefining IT Solutions" crumbs={[{ label: 'About Us' }]} />
 
       <section className="pb-24 pt-20 sm:pt-28">
         <div className="container-site grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
             <Eyebrow>About Us</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Redefining Workforce Solutions</h2>
+            {/* 10DLC-ORIGINAL: Redefining Workforce Solutions */}
+            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Redefining IT Solutions</h2>
             <p className="mt-6 text-lg leading-relaxed text-synetra-slate">
-              At Synetra Solutions, a successful search is a partnership between a motivated and involved client, and experienced recruitment executives. We begin by listening, apply the knowledge we&apos;ve gained to begin the research process, extract potential candidates, guide the interview process and then make sure the final negotiations run as smoothly as possible.
+              {/* 10DLC-ORIGINAL: At Synetra Solutions, a successful search is a partnership between a motivated and involved client, and experienced recruitment executives. We begin by listening, apply the knowledge we've gained to begin the research process, extract potential candidates, guide the interview process and then make sure the final negotiations run as smoothly as possible. */}
+              At Synetra Solutions, a successful project is a partnership between a motivated and involved client and an experienced consulting team. We begin by listening, apply the knowledge we&apos;ve gained to research the options, design the right solution, guide delivery and then make sure the handover runs as smoothly as possible.
             </p>
             <p className="mt-6 border-l-4 border-synetra-blue pl-5 font-display text-xl font-semibold leading-snug text-synetra-navy sm:text-2xl">
-              By doing what we do best, Synetra Solutions lets you concentrate on your business, while we recruit your leaders for the future.
+              {/* 10DLC-ORIGINAL: By doing what we do best, Synetra Solutions lets you concentrate on your business, while we recruit your leaders for the future. */}
+              By doing what we do best, Synetra Solutions lets you concentrate on your business, while we deliver the technology that moves it forward.
             </p>
           </Reveal>
           <Reveal delay={120}>
@@ -52,9 +57,11 @@ export default function AboutPage() {
         <div className="container-site">
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Who We Serve</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Serving Businesses &amp; Job Seekers</h2>
+            {/* 10DLC-ORIGINAL: Serving Businesses & Job Seekers */}
+            <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Serving Businesses Across Industries</h2>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-synetra-slate">
-              <p>Synetra Solutions is widely recognized as one of the industry&apos;s fastest growing staffing agencies. We have the capacity to build meaningful, long-lasting relationships with all our clients. Our success is a result of our commitment to the best people, the best solutions and the best results.</p>
+              {/* 10DLC-ORIGINAL: Synetra Solutions is widely recognized as one of the industry's fastest growing staffing agencies. We have the capacity to build meaningful, long-lasting relationships with all our clients. Our success is a result of our commitment to the best people, the best solutions and the best results. */}
+              <p>Synetra Solutions is widely recognized as one of the industry&apos;s fastest growing IT consulting firms. We have the capacity to build meaningful, long-lasting relationships with all our clients. Our success is a result of our commitment to the best people, the best solutions and the best results.</p>
               <p>We invite you to contact one of our team members today. They are committed to providing you, our clients, with an experience focused on what you value most. Email us right away at {mail}.</p>
             </div>
           </Reveal>

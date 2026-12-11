@@ -4,13 +4,14 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import { AddressLink, Logo, PhoneLink, linkedinLinkProps } from './Brand';
-import { services, serviceHref } from '@/data/services';
-import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
 
 type MenuKey = 'services' | 'industries' | null;
 
-export default function Header() {
+type NavLink = { t: string; h: string };
+
+/** Menu links come from the layout (visible services only), so this client component never imports the services or industries data. */
+export default function Header({ serviceLinks, industryLinks }: { serviceLinks: NavLink[]; industryLinks: NavLink[] }) {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<MenuKey>(null);
@@ -31,7 +32,7 @@ export default function Header() {
     `relative py-2 text-[15px] font-medium transition-colors hover:text-synetra-blue ${isActive(h) ? 'text-synetra-blue' : 'text-synetra-navy'}`;
 
   const dropdown = (k: Exclude<MenuKey, null>) => {
-    const items = k === 'services' ? services.map((s) => ({ t: s.title, h: serviceHref(s) })) : industries.map((i) => ({ t: i.title, h: industryHref(i) }));
+    const items = k === 'services' ? serviceLinks : industryLinks;
     return (
       <div className="relative" onMouseEnter={() => setOpen(k)} onMouseLeave={() => setOpen(null)}>
         <button
@@ -129,7 +130,7 @@ export default function Header() {
               </button>
               {acc === k && (
                 <div className="pb-3 pl-3">
-                  {(k === 'services' ? services.map((s) => ({ t: s.title, h: serviceHref(s) })) : industries.map((i) => ({ t: i.title, h: industryHref(i) }))).map((l) => (
+                  {(k === 'services' ? serviceLinks : industryLinks).map((l) => (
                     <Link key={l.t} href={l.h} className="block py-2 text-[15px] text-synetra-slate">{l.t}</Link>
                   ))}
                 </div>

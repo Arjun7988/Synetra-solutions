@@ -45,7 +45,8 @@ export const industries: Industry[] = [
     detailImage: '/images/finance-detail.jpg',
     summary: 'Secure, compliant technology for banks, lenders, insurers and fintechs.',
     overview:
-      'Secure, compliant IT for banks, lenders, insurers and fintechs: modern core systems, fraud detection and specialist talent.',
+      // 10DLC-ORIGINAL: 'Secure, compliant IT for banks, lenders, insurers and fintechs: modern core systems, fraud detection and specialist talent.',
+      'Secure, compliant IT for banks, lenders, insurers and fintechs: modern core systems, fraud detection and specialist expertise.',
     points: ['Fraud detection & compliance', 'Core banking modernisation'],
     hasDetail: true,
     detail: {
@@ -85,7 +86,8 @@ export const industries: Industry[] = [
     image: '/images/industry-2.jpg',
     banner: '/images/banner-retail.jpg',
     detailImage: '/images/retail-detail.jpg',
-    summary: 'Data, AI and talent that help brands know their customers and move with demand.',
+    // 10DLC-ORIGINAL: summary: 'Data, AI and talent that help brands know their customers and move with demand.',
+    summary: 'Data, AI and IT expertise that help brands know their customers and move with demand.',
     overview:
       'Technology that helps retail and CPG brands manage supply chains, understand customers and grow across every channel.',
     points: ['Supply chain & demand forecasting', 'Personalised customer experience'],

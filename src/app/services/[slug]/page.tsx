@@ -8,23 +8,24 @@ import ServiceHighlight from '@/components/ServiceHighlight';
 import { CaseStudyList, ServiceSections } from '@/components/ServiceSections';
 import Reveal from '@/components/Reveal';
 import { Eyebrow, Icon } from '@/components/Brand';
-import { services, serviceHref, serviceImage } from '@/data/services';
+import { findVisibleService, visibleServices, serviceHref, serviceImage } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 
 export function generateStaticParams() {
-  return services.filter((s) => s.detail).map((s) => ({ slug: s.slug }));
+  // Hidden services (see flags in site.ts) get no page.
+  return visibleServices.filter((s) => s.detail).map((s) => ({ slug: s.slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const s = services.find((x) => x.slug === params.slug);
+  const s = findVisibleService(params.slug);
   return { title: s?.title, description: s?.summary };
 }
 
 export default function ServiceDetail({ params }: { params: { slug: string } }) {
-  const s = services.find((x) => x.slug === params.slug);
+  const s = findVisibleService(params.slug);
   if (!s || !s.detail) notFound();
   const d = s.detail;
-  const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const others = visibleServices.filter((x) => x.slug !== s.slug).slice(0, 3);
   const sections: [string, string][] = d.sections
     ? [...d.sections.filter((x) => !x.hideInNav).map((x) => [x.id, x.nav] as [string, string]), ...(d.caseStudies ? [[d.caseStudies.id, d.caseStudies.nav] as [string, string]] : []), ...(d.showIndustriesInNav ? [['industries', 'Industries'] as [string, string]] : [])]
     : [

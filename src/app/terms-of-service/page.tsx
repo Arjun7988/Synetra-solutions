@@ -53,6 +53,8 @@ export default function TermsOfServicePage() {
         <P className="mt-6">Your use of the website is at your sole risk.</P>
 
         <LegalHeading>4. SMS/Text Messaging Terms</LegalHeading>
+        {/* 10DLC: new paragraph (added; nothing removed) */}
+        <P>By providing your phone number, you agree to receive a text message from {site.name}. Message and data rates may apply. Message frequency varies. To stop receiving messages, reply 'STOP' at any time. For more information, reply 'HELP'.</P>
         <P>By providing your mobile phone number, you agree to receive text messages from {site.name}.</P>
         <LegalList
           items={[

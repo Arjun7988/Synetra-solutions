@@ -1,7 +1,6 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
-import { services } from '@/data/services';
 import { site } from '@/data/site';
 
 /*
@@ -14,10 +13,12 @@ type TextField = Exclude<Field, 'consent'>;
 type Values = Record<TextField, string> & { consent: boolean };
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
-const ORDER: Field[] = ['name', 'email', 'phone', 'company', 'service', 'message', 'consent'];
+const ALL_FIELDS: Field[] = ['name', 'email', 'phone', 'company', 'service', 'message', 'consent'];
 const EMPTY: Values = { name: '', email: '', phone: '', company: '', service: '', message: '', consent: false };
 const MSG_MAX = 1000;
-const SERVICE_OPTIONS = [...services.map((s) => ({ value: s.slug, label: s.title })), { value: 'other', label: 'Other' }];
+/** A 'Service of Interest' option. The page passes in the visible services only, so this client component never imports
+ *  the services data (keeps hidden services' text out of the JavaScript bundle). */
+export type ServiceOption = { value: string; label: string };
 
 // Letters (any language), spaces, hyphens, apostrophes (straight or curly, as phone keyboards type them) and periods.
 const NAME_RE = /^[\p{L}\p{M} '’.-]+$/u;
@@ -70,13 +71,65 @@ function formatPhone(raw: string) {
   return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : raw;
 }
 
-const serviceLabel = (slug: string) => SERVICE_OPTIONS.find((o) => o.value === slug)?.label ?? '';
-const subjectFor = (v: Values) => {
-  const service = serviceLabel(v.service);
+const serviceLabel = (options: ServiceOption[], slug: string) => options.find((o) => o.value === slug)?.label ?? '';
+const subjectFor = (options: ServiceOption[], v: Values) => {
+  const service = serviceLabel(options, v.service);
   return `New website enquiry – ${v.name.trim()}${service ? ` (${service})` : ''}`;
 };
 
-export default function ContactForm() {
+/** Success popup shown after a submission (10DLC). Closes with the button, ESC or a click on the overlay. */
+function SuccessModal({ onClose }: { onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); }
+      if (e.key === 'Tab') { e.preventDefault(); closeRef.current?.focus(); } // Close is the only control: keep focus inside
+    };
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow; };
+  }, [onClose]);
+
+  // position: fixed covers the whole viewport (no ancestor of the form creates a containing block or stacking context).
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-synetra-navy/60 p-5 backdrop-blur-sm" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="cf-success-title" aria-describedby="cf-success-text" className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl sm:p-10">
+        <CheckCircle2 className="mx-auto h-14 w-14 text-green-600" aria-hidden />
+        <h2 id="cf-success-title" className="mt-5 text-2xl font-semibold">Thank you!</h2>
+        <p id="cf-success-text" className="mt-3 leading-relaxed text-synetra-slate">Thank you for contacting {site.name}, our team will get in touch with you shortly.</p>
+        <button ref={closeRef} type="button" onClick={onClose} className="btn-primary mt-8 w-full justify-center sm:w-auto">Close</button>
+      </div>
+    </div>
+  );
+}
+
+/*
+ * 10DLC-ORIGINAL: the inline success panel that used to replace the form after a submission.
+ * Not rendered now (SuccessModal is used instead). Kept so it can be restored: render
+ * <InlineSuccessPanel onReset={reset} /> in place of the form when status === 'success'.
+ */
+function InlineSuccessPanel({ onReset }: { onReset: () => void }) {
+  const successRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { successRef.current?.focus(); }, []);
+  return (
+    <div className="flex flex-col items-start rounded-[2rem] border border-synetra-line bg-white p-8 sm:p-10" role="status">
+      <CheckCircle2 className="h-12 w-12 text-green-600" aria-hidden />
+      <h2 ref={successRef} tabIndex={-1} className="mt-5 text-2xl font-semibold outline-none">Thank you!</h2>
+      <p className="mt-3 text-synetra-slate">Your enquiry has been received. Our team will get back to you as soon as possible.</p>
+      <button type="button" onClick={onReset} className="btn-outline mt-8">Send another message</button>
+    </div>
+  );
+}
+
+/**
+ * services: the visible services, passed in by the page.
+ * showConsentBox: flags.showPrivacyConsentBox (10DLC: false). While false the old consent checkbox is hidden and not validated.
+ */
+export default function ContactForm({ services, showConsentBox }: { services: ServiceOption[]; showConsentBox: boolean }) {
+  const ORDER = ALL_FIELDS.filter((f) => f !== 'consent' || showConsentBox);
+  const options: ServiceOption[] = [...services, { value: 'other', label: 'Other' }];
   const [values, setValues] = useState<Values>(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -85,17 +138,13 @@ export default function ContactForm() {
   const refs = useRef<Partial<Record<Field, HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null>>>({});
   const botRef = useRef<HTMLInputElement>(null);
   const sendingRef = useRef(false);
-  const successRef = useRef<HTMLHeadingElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
 
   // Service pages link here as /contact/?service=<slug>: pre-select that service.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get('service');
-    if (q && SERVICE_OPTIONS.some((o) => o.value === q)) setValues((v) => ({ ...v, service: q }));
+    if (q && options.some((o) => o.value === q)) setValues((v) => ({ ...v, service: q }));
   }, []);
-
-  useEffect(() => {
-    if (status === 'success') successRef.current?.focus();
-  }, [status]);
 
   const update = (field: Field, value: string | boolean) => {
     const next = { ...values, [field]: value } as Values;
@@ -109,13 +158,19 @@ export default function ContactForm() {
     setErrors((e) => ({ ...e, [field]: validate(field, values) }));
   };
 
-  const reset = () => {
+  const reset = useCallback(() => {
     setValues(EMPTY);
     setTouched({});
     setErrors({});
     setSubmitted(false);
     setStatus('idle');
-  };
+  }, []);
+
+  // Closing the success popup empties the form and returns focus to the submit button.
+  const closeSuccess = useCallback(() => {
+    reset();
+    requestAnimationFrame(() => submitRef.current?.focus({ preventScroll: true }));
+  }, [reset]);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -145,14 +200,14 @@ export default function ContactForm() {
     const body = new URLSearchParams({
       'form-name': 'contact',
       'bot-field': '',
-      subject: subjectFor(values),
+      subject: subjectFor(options, values),
       name: values.name.trim(),
       email: values.email.trim().toLowerCase(),
       phone: values.phone.trim(),
       company: values.company.trim(),
-      service: serviceLabel(values.service),
+      service: serviceLabel(options, values.service),
       message: values.message.trim(),
-      'privacy-consent': 'yes',
+      ...(showConsentBox ? { 'privacy-consent': 'yes' } : {}),
     }).toString();
     try {
       const res = await fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
@@ -164,17 +219,6 @@ export default function ContactForm() {
       sendingRef.current = false;
     }
   };
-
-  if (status === 'success') {
-    return (
-      <div className="flex flex-col items-start rounded-[2rem] border border-synetra-line bg-white p-8 sm:p-10" role="status">
-        <CheckCircle2 className="h-12 w-12 text-green-600" aria-hidden />
-        <h2 ref={successRef} tabIndex={-1} className="mt-5 text-2xl font-semibold outline-none">Thank you!</h2>
-        <p className="mt-3 text-synetra-slate">Your enquiry has been received. Our team will get back to you as soon as possible.</p>
-        <button type="button" onClick={reset} className="btn-outline mt-8">Send another message</button>
-      </div>
-    );
-  }
 
   /* ---------- field helpers (plain functions, not components, so inputs keep focus) ---------- */
   const id = (f: Field) => `cf-${f}`;
@@ -213,7 +257,7 @@ export default function ContactForm() {
   return (
     <form name="contact" method="POST" onSubmit={submit} noValidate className="relative rounded-[2rem] border border-synetra-line bg-white p-6 sm:p-10">
       <input type="hidden" name="form-name" value="contact" />
-      <input type="hidden" name="subject" value={subjectFor(values)} />
+      <input type="hidden" name="subject" value={subjectFor(options, values)} />
       {/* Honeypot: off-screen (not display:none) so bots fill it in; people never see it */}
       <div className="absolute left-[-9999px]" aria-hidden="true">
         <label>Leave this field empty<input ref={botRef} name="bot-field" tabIndex={-1} autoComplete="off" /></label>
@@ -244,7 +288,7 @@ export default function ContactForm() {
           <label htmlFor={id('service')} className={label}>Service of Interest{req}</label>
           <select {...common('service')} aria-required="true">
             <option value="">Select a service</option>
-            {SERVICE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
           {err('service')}
         </div>
@@ -258,6 +302,8 @@ export default function ContactForm() {
         </div>
       </div>
 
+      {/* 10DLC: old privacy consent checkbox, hidden while flags.showPrivacyConsentBox is false (code kept) */}
+      {showConsentBox && (
       <div className="mt-5">
         <div className="flex items-start gap-3 text-sm text-synetra-slate">
           <input
@@ -281,6 +327,7 @@ export default function ContactForm() {
         </div>
         {err('consent')}
       </div>
+      )}
 
       <p className="mt-6 text-sm text-synetra-slate"><span className="text-red-600" aria-hidden>*</span> Required fields</p>
 
@@ -292,11 +339,20 @@ export default function ContactForm() {
         </p>
       )}
 
+      {/* 10DLC SMS disclosure: directly above the submit button, no checkbox */}
+      <p className="mt-5 text-sm leading-relaxed text-synetra-slate">
+        By providing your phone number, you agree to receive a text message from {site.name}. Message and data rates may apply. Message frequency varies. To stop receiving messages, reply 'STOP' at any time. For more information, reply 'HELP'.{' '}
+        <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-blue underline underline-offset-2">Privacy Policy</a>
+        {' & '}
+        <a href="/terms-of-service/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-blue underline underline-offset-2">Terms and Conditions</a>.
+      </p>
+
       {/* preventDefault on mousedown: pressing the button doesn't blur the current field first. Otherwise that blur's
           error message can push the button down mid-click so the click misses. Submit validates every field anyway. */}
-      <button type="submit" onMouseDown={(e) => e.preventDefault()} disabled={status === 'sending'} aria-busy={status === 'sending'} className="btn-primary mt-5 w-full justify-center disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
+      <button ref={submitRef} type="submit" onMouseDown={(e) => e.preventDefault()} disabled={status === 'sending'} aria-busy={status === 'sending'} className="btn-primary mt-5 w-full justify-center disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
         {status === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : <>Send message <ArrowRight className="h-4 w-4" /></>}
       </button>
+      {status === 'success' && <SuccessModal onClose={closeSuccess} />}
     </form>
   );
 }

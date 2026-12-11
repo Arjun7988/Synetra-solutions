@@ -9,7 +9,8 @@ import { industries } from '@/data/industries';
 
 export const metadata: Metadata = {
   title: 'Industries',
-  description: 'IT consulting, cloud, AI and talent for financial services, consumer and retail, health care and life sciences, insurance and telecommunications.',
+  // 10DLC-ORIGINAL: description: 'IT consulting, cloud, AI and talent for financial services, consumer and retail, health care and life sciences, insurance and telecommunications.',
+  description: 'IT consulting, cloud, AI and data solutions for financial services, consumer and retail, health care and life sciences, insurance and telecommunications.',
 };
 
 const ART: (0 | 1 | 2 | 3)[][][] = [

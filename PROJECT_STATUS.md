@@ -1,12 +1,12 @@
 # Project status: Synetra Solutions website
 
-_Last updated: 2026-12-10, on `main`_
+_Last updated: 2026-12-11, on `main`_
 
 Update this file after significant changes (see [CLAUDE.md](CLAUDE.md)).
 
 ## Summary
 
-The static Next.js 14 marketing site is complete for 7 core pages, with detail pages for all 6 services and 3 of the 5 industries. On 2026-12-10 a clean `npm ci` and `npm run build` succeeded: 17 static pages, no type errors. A Netlify config is in place.
+The static Next.js 14 marketing site is complete for 7 core pages, with detail pages for 4 visible services (Staffing Solutions and Executive Search are hidden for SMS compliance, see [CHANGES-10DLC.md](CHANGES-10DLC.md)) and 3 of the 5 industries. On 2026-12-10 a clean `npm ci` and `npm run build` succeeded: 17 static pages, no type errors. A Netlify config is in place.
 
 ## Verified environment (2026-12-10)
 
@@ -26,9 +26,9 @@ The static Next.js 14 marketing site is complete for 7 core pages, with detail p
 |---|---|
 | `/` Home | Done: hero slider (3 slides), feature boxes, about, services, industries, stats counter, process steps, CTA |
 | `/about/` | Done |
-| `/contact/` | Done. Netlify Forms form (`contact`) with full field validation, honeypot and success/error states. **Real submissions can only be tested on the live site** |
-| `/services/` | Done, overview of 6 services |
-| `/services/<slug>/` | All 6 built: ai-solutions, project-solutions, staffing-solutions, executive-search, data-intelligence, environmental-data-science |
+| `/contact/` | Done. Netlify Forms form (`contact`) with full field validation, honeypot, an SMS disclosure above the button and a "Thank you!" modal on success (consent checkbox hidden by flag). **Real submissions can only be tested on the live site** |
+| `/services/` | Done, overview of the 4 visible services |
+| `/services/<slug>/` | 4 built: ai-solutions, project-solutions, data-intelligence, environmental-data-science. staffing-solutions and executive-search are hidden by `flags` in `site.ts` (content kept, pages not built) |
 | `/industries/` | Done, overview of 5 industries |
 | `/industries/<slug>/` | 3 built: financial-services, consumer-retail, healthcare-life-sciences. **Insurance and Telecommunications have no detail page** (they link to anchors on `/industries/`) |
 | `/privacy-policy/` | Done. Client-supplied text, linked in the footer bottom bar (not in the navbar) |
@@ -40,6 +40,7 @@ Site-wide features: sticky header with dropdowns, mobile drawer (with address, p
 ## Open items
 
 ### Needs client input
+- [ ] SMS compliance (10DLC): confirm the new "250+ Technology projects delivered" stat (was "professionals placed") and the rewritten About text. Terms section 4 now opens with two similar SMS consent sentences (the new required one and the existing one); keep both or trim one.
 - [ ] Home stats (`10+`, `250+`, `3`) are placeholders marked `TODO: client` (`src/data/site.ts`). Also, "3 core industries" no longer matches the 5 industries listed.
 - [ ] E-Verify badge is a text and icon placeholder until there's an approved official logo (`src/components/Header.tsx`).
 - [ ] Content for Insurance and Telecommunications detail pages.
@@ -56,6 +57,7 @@ Site-wide features: sticky header with dropdowns, mobile drawer (with address, p
 
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | (uncommitted) | SMS compliance (A2P 10DLC), full log in `CHANGES-10DLC.md`. New `flags` in `site.ts` (all false): Staffing Solutions and Executive Search hidden everywhere (menus, footer, Home, /services, contact dropdown, industry pages, pages not built), the staffing home slide (slides moved to `src/data/slides.ts`), the Skilled Talent card (2 cards centred) and the contact consent checkbox. Contact form: SMS disclosure with Privacy/Terms links above the button; success is now a centred modal (dialog, focus, ESC, overlay, resets the form). Privacy Policy "Important" text updated and an opt-out bullet added; Terms section 4 gets the SMS consent sentence. Recruiting/staffing wording rewritten site-wide (originals kept as `10DLC-ORIGINAL` comments). Header, ContactForm and HeroSlider now take data as props so hidden content stays out of the JS bundles. Tested at 1280 and 375px; build passes |
 | 2026-12-10 | 86b06dd | Response-time wording is now "as soon as possible" everywhere: contact form success message, Contact page intro, Home CTA (all previously "within one business day"). Build passes |
 | 2026-12-10 | f63a8b6 | Phone changed everywhere to 775-SYNETRA (775-796-3872), `tel:+17757963872`. New `PhoneLink` component and `phoneLinkProps` (`Brand.tsx`): vanity semibold navy, number slate (second line on mobile in cards), aria-label "Call Synetra Solutions at 775-796-3872". Top bar shows only 775-SYNETRA on mobile; CTA button reads "Call 775-SYNETRA"; JSON-LD telephone +1-775-796-3872. Contact form placeholder changed to (555) 123-4567. No trace of the old number left. Tested at 1280 and 375px; build passes |
 | 2026-12-10 | 774281a | Address and email from `site.ts` everywhere (`addressText`, `indiaOffice`, `mapsUrl`; `locations`, `addressLine` and `legalUpdated` removed). The full address is a Google Maps link (new tab) in the top bar, drawer, footer, Contact, About and legal contact cards. JSON-LD gets a PostalAddress (`US`) and `sameAs` LinkedIn. Privacy Policy: Effective Date removed and the first "Changes" bullet replaced. Footer: logo and description removed; 4 equal columns (lg), 2×2 (sm), 1 column (mobile); Quick Links include the legal pages. Tested at 1280, 768 and 375px; build passes |

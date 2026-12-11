@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ChevronRight, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { AddressLink, PhoneLink, linkedinLinkProps } from './Brand';
-import { services, serviceHref } from '@/data/services';
+import { visibleServices, serviceHref } from '@/data/services';
 import { industries, industryHref } from '@/data/industries';
 import { site } from '@/data/site';
 
@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="container-site grid grid-cols-1 gap-x-10 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className={head}>Services</p>
-          {list(services.map((s) => ({ t: s.title, h: serviceHref(s) })))}
+          {list(visibleServices.map((s) => ({ t: s.title, h: serviceHref(s) })))}
         </div>
         <div>
           <p className={head}>Industries</p>
