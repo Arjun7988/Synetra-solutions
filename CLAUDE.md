@@ -65,7 +65,7 @@ src/
     HeroSlider.tsx (client)  Home banner slider (slides prop from src/data/slides.ts, 6 s, pauses on hover)
     PageHero.tsx             Inner-page banner with breadcrumbs
     CTA.tsx                  Call-to-action band
-    ContactForm.tsx (client) Netlify Forms contact form: field validation (blur, live after an error, on submit), honeypot, SMS disclosure,
+    ContactForm.tsx (client) Netlify Forms contact form: field validation (blur, live after an error, on submit), honeypot, optional SMS consent checkbox (sms-consent: Yes/No),
                              success modal, POST to /__forms.html. Props: services (dropdown options), showConsentBox
     Counter.tsx (client)     Animated stat numbers
     Reveal.tsx (client)      Fade-in on scroll (IntersectionObserver)

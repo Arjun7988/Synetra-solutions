@@ -139,6 +139,8 @@ export default function ContactForm({ services, showConsentBox }: { services: Se
   const botRef = useRef<HTMLInputElement>(null);
   const sendingRef = useRef(false);
   const submitRef = useRef<HTMLButtonElement>(null);
+  // Optional SMS consent (10DLC). Never pre-ticked, never validated; sent as "Yes" or "No" with every enquiry.
+  const [smsConsent, setSmsConsent] = useState(false);
 
   // Service pages link here as /contact/?service=<slug>: pre-select that service.
   useEffect(() => {
@@ -160,6 +162,7 @@ export default function ContactForm({ services, showConsentBox }: { services: Se
 
   const reset = useCallback(() => {
     setValues(EMPTY);
+    setSmsConsent(false);
     setTouched({});
     setErrors({});
     setSubmitted(false);
@@ -208,6 +211,7 @@ export default function ContactForm({ services, showConsentBox }: { services: Se
       service: serviceLabel(options, values.service),
       message: values.message.trim(),
       ...(showConsentBox ? { 'privacy-consent': 'yes' } : {}),
+      'sms-consent': smsConsent ? 'Yes' : 'No',
     }).toString();
     try {
       const res = await fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
@@ -339,13 +343,26 @@ export default function ContactForm({ services, showConsentBox }: { services: Se
         </p>
       )}
 
-      {/* 10DLC SMS disclosure: directly above the submit button, no checkbox */}
-      <p className="mt-5 text-sm leading-relaxed text-synetra-slate">
-        By providing your phone number, you agree to receive a text message from {site.name}. Message and data rates may apply. Message frequency varies. To stop receiving messages, reply 'STOP' at any time. For more information, reply 'HELP'.{' '}
-        <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-blue underline underline-offset-2">Privacy Policy</a>
-        {' & '}
-        <a href="/terms-of-service/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-blue underline underline-offset-2">Terms and Conditions</a>.
-      </p>
+      {/* 10DLC SMS consent: optional checkbox directly above the submit button. Unticked by default, not validated.
+          10DLC-ORIGINAL: the same text was a plain paragraph (no checkbox): <p className="mt-5 text-sm leading-relaxed text-synetra-slate">...</p>
+          The links sit inside the label; clicking a link opens it and does not toggle the box. */}
+      <div className="mt-5 flex items-start gap-3">
+        <input
+          id="cf-sms-consent"
+          type="checkbox"
+          name="sms-consent"
+          value="yes"
+          checked={smsConsent}
+          onChange={(e) => setSmsConsent(e.target.checked)}
+          className="mt-[0.15rem] h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-synetra-blue focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-synetra-blue"
+        />
+        <label htmlFor="cf-sms-consent" className="cursor-pointer text-sm leading-relaxed text-synetra-slate">
+          By providing your phone number, you agree to receive a text message from {site.name}. Message and data rates may apply. Message frequency varies. To stop receiving messages, reply 'STOP' at any time. For more information, reply 'HELP'.{' '}
+          <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-blue underline underline-offset-2">Privacy Policy</a>
+          {' & '}
+          <a href="/terms-of-service/" target="_blank" rel="noopener noreferrer" className="font-medium text-synetra-blue underline underline-offset-2">Terms and Conditions</a>.
+        </label>
+      </div>
 
       {/* preventDefault on mousedown: pressing the button doesn't blur the current field first. Otherwise that blur's
           error message can push the button down mid-click so the click misses. Submit validates every field anyway. */}

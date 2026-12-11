@@ -45,6 +45,19 @@ The modal has a dark overlay, a white card and a green check. It uses `role="dia
 
 **Dropdown.** The service list now comes from the contact page as a prop (visible services only), so Staffing Solutions and Executive Search no longer appear. `public/__forms.html` needed no change: its `service` select has only a placeholder, and the `privacy-consent` field stays declared, which is harmless.
 
+**SMS disclosure becomes an optional checkbox (follow-up change).** The standalone disclosure paragraph above the Send button was removed, and the same text is now the label of a checkbox in the same place, so it is shown once.
+
+| | Before | After |
+|---|---|---|
+| Markup | `<p className="mt-5 text-sm leading-relaxed text-synetra-slate">` holding the disclosure, no checkbox | `<input type="checkbox" id="cf-sms-consent" name="sms-consent" value="yes">` plus `<label htmlFor="cf-sms-consent">` holding the same disclosure text and links |
+| Default | (no checkbox) | Unticked, never pre-ticked |
+| Required | (no checkbox) | Optional: no validation, the form sends either way |
+| Sent to Netlify | nothing | `sms-consent` = `Yes` if ticked, `No` if not, in every enquiry |
+
+The label text is unchanged: "By providing your phone number, you agree to receive a text message from Synetra Solutions. Message and data rates may apply. Message frequency varies. To stop receiving messages, reply 'STOP' at any time. For more information, reply 'HELP'. Privacy Policy & Terms and Conditions." Clicking the text toggles the box; clicking either link opens it in a new tab without toggling. Style: 18px box aligned to the first line, synetra-blue when ticked, a visible keyboard focus ring. The box is unticked again when the success popup closes.
+
+`public/__forms.html` gets `<input name="sms-consent">` so Netlify stores the field. The old privacy checkbox (`flags.showPrivacyConsentBox: false`) is unchanged.
+
 ## 3. Hidden services: Staffing Solutions and Executive Search
 
 | File | Change |
